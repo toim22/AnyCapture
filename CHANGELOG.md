@@ -3,7 +3,7 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.2] — 2026-11-29
 
 ### Fixed
 - **The Editor's Properties tab fits its panel.** For Text, Callout and Stamp a row was wider than the panel (the
