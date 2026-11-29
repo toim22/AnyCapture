@@ -414,12 +414,14 @@ pub enum LayerAction {
     ContextMenu,
 }
 
-/// The layers list: the objects from the front (last drawn) to the back, then the image itself.
+/// The layers list: the objects from the front (last drawn) to the back, then the image itself. It takes the space
+/// left in `ui`, under the panel's tabs (the panel's whole rect would put the heading over the tabs).
 pub fn layers(ui: &mut egui::Ui, c: &Canvas) -> Vec<LayerAction> {
     let mut acts = Vec::new();
-    let bg = ui.allocate_rect(ui.max_rect(), egui::Sense::hover());
+    let area = ui.available_rect_before_wrap();
+    let bg = ui.allocate_rect(area, egui::Sense::hover());
     tag(ui, &bg, "AnyCaptureLayers");
-    let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(ui.max_rect().shrink(6.0)));
+    let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(area.shrink(6.0)));
     ui.label(RichText::new(tr("Camadas")).strong());
     let Some(d) = c.doc().filter(|d| !d.is_video) else {
         ui.label(RichText::new(tr("Nenhuma imagem aberta.")).color(Color32::from_gray(120)));
