@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- **The Editor's Properties tab fits its panel.** For Text, Callout and Stamp a row was wider than the panel (the
+  six alignment buttons, the callout's font list with its text color, the stamps' two buttons), and it pushed the whole
+  tab sideways: the labels lost their first letters and the values their last ones. The vertical alignment now has a
+  row of its own, the font list leaves room for the color, the stamp buttons go one under the other when their text
+  doesn't fit side by side, and a switch whose label is too long wraps it onto a second line instead of cutting it.
+
 ## [0.5.1] — 2026-11-16
 
 ### Fixed

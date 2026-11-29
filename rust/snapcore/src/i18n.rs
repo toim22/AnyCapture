@@ -109,7 +109,13 @@ fn catalog() -> Option<&'static Catalog> {
 
 /// Loads the catalog of `resolve()`. Call at the start of WinMain, after the log is open.
 pub fn init() {
-    let code = resolve();
+    load(resolve(), &crate::paths::exe_dir().join("lang"));
+}
+
+/// Loads the catalog of `code` (one of LANGUAGES) from `dir`; init does this with the program's lang folder, the
+/// layout tests with the repository's, once per language.
+pub fn load(code: &'static str, dir: &Path) {
+    let catalog_path = |c: &str| dir.join(format!("{c}.po"));
     let mut map = HashMap::new();
     if code == "pt" {
         crate::log::write("Language: pt (the program's built-in strings)");

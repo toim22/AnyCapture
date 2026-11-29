@@ -228,6 +228,11 @@ impl PropsPanel {
         p
     }
 
+    /// Opens or closes the Advanced section without saving the choice (for the tests).
+    pub fn set_advanced(&mut self, on: bool) {
+        self.advanced = on;
+    }
+
     // ------------------------------------------------------------ state
     fn obj_selected(cv: &Canvas) -> bool {
         cv.doc().is_some_and(|d| cv.selected >= 0 && (cv.selected as usize) < d.st.objs.len())
@@ -512,29 +517,41 @@ impl PropsPanel {
         let max_h = if stamps { (avail_h * 0.5).max(170.0) } else { (avail_h * 0.42).max(130.0) };
         if stamps {
             self.stamp_grid(ui, cv, max_h, acts);
-            ui.horizontal(|ui| {
-                let w = (ui.available_width() - 8.0) / 2.0;
-                let r = ui.add_sized([w, 28.0], egui::Button::new(tr("Organizar carimbos…")));
-                crate::panels::tag(ui, &r, "AnyCaptureProps.OrganizeStamps");
-                if r.clicked() {
-                    crate::shell_open(&stamps::my_stamps_dir());
+            // side by side when both texts fit in half the width, one under the other when they don't
+            let buttons = [(tr("Organizar carimbos…"), "AnyCaptureProps.OrganizeStamps"), (tr("Importar…"), "AnyCaptureProps.ImportStamps")];
+            let half = (ui.available_width() - ui.spacing().item_spacing.x) / 2.0;
+            let font = egui::TextStyle::Button.resolve(ui.style());
+            let pad = 2.0 * ui.spacing().button_padding.x;
+            let side = buttons.iter().all(|(t, _)| ui.painter().layout_no_wrap(t.clone(), font.clone(), Color32::WHITE).size().x + pad <= half);
+            let mut clicked = [false; 2];
+            let mut add = |ui: &mut egui::Ui, w: f32| {
+                for (i, (t, aid)) in buttons.iter().enumerate() {
+                    let r = ui.add_sized([w, 28.0], egui::Button::new(t.as_str()));
+                    crate::panels::tag(ui, &r, aid);
+                    clicked[i] = r.clicked();
                 }
-                let r = ui.add_sized([w, 28.0], egui::Button::new(tr("Importar…")));
-                crate::panels::tag(ui, &r, "AnyCaptureProps.ImportStamps");
-                if r.clicked() {
-                    acts.push(PropAction::Modal(Box::new(|owner| {
-                        let n = stamps::import(owner);
-                        (n > 0).then(|| -> Apply {
-                            Box::new(move |p: &mut PropsPanel, _: &mut Canvas, _: &mut QuickStyleStore| {
-                                p.fill_stamp_cats();
-                                p.stamp_cat = 0;
-                                p.thumbs.clear();
-                                vec![PropAction::Hint(tr("%d carimbo(s) importado(s) para Meus carimbos.").replace("%d", &n.to_string()))]
-                            })
+            };
+            if side {
+                ui.horizontal(|ui| add(ui, half));
+            } else {
+                add(ui, ui.available_width());
+            }
+            if clicked[0] {
+                crate::shell_open(&stamps::my_stamps_dir());
+            }
+            if clicked[1] {
+                acts.push(PropAction::Modal(Box::new(|owner| {
+                    let n = stamps::import(owner);
+                    (n > 0).then(|| -> Apply {
+                        Box::new(move |p: &mut PropsPanel, _: &mut Canvas, _: &mut QuickStyleStore| {
+                            p.fill_stamp_cats();
+                            p.stamp_cat = 0;
+                            p.thumbs.clear();
+                            vec![PropAction::Hint(tr("%d carimbo(s) importado(s) para Meus carimbos.").replace("%d", &n.to_string()))]
                         })
-                    })));
-                }
-            });
+                    })
+                })));
+            }
         } else {
             self.style_grid(ui, cv, qs, fav, max_h, acts);
         }
@@ -903,7 +920,7 @@ impl PropsPanel {
                 self.sketch(ui, cv, &tr("Desenhado à mão"), acts);
                 self.check(ui, cv, C::TextOnPath, &tr("Texto ao longo da linha"), true, acts);
                 if pt == Tool::Arrow || st.text_on_path {
-                    self.font_combo(ui, cv, &tr("Fonte do texto"), acts);
+                    self.font_combo(ui, cv, &tr("Fonte do texto"), 0.0, acts);
                     self.slider(ui, cv, C::FontSize, &tr("Tamanho do texto"), 6, 200, true, acts);
                     hint(ui, if st.text_on_path {
                         tr("Depois de desenhar, digite o texto: ele acompanha a linha ou a curva; duplo clique edita.")
@@ -936,7 +953,7 @@ impl PropsPanel {
                     self.swatch(ui, cv, &theme, ColorTarget::Outline, &tr("Contorno"), acts);
                     self.shadow(ui, cv, &theme, acts);
                 });
-                self.font_combo(ui, cv, &tr("Fonte"), acts);
+                self.font_combo(ui, cv, &tr("Fonte"), 0.0, acts);
                 self.slider(ui, cv, C::FontSize, &tr("Tamanho da fonte"), 6, 200, true, acts);
                 self.slider(ui, cv, C::OutlineW, &tr("Espessura"), 0, 20, true, acts);
                 self.check(ui, cv, C::Vertical, &tr("Texto vertical"), true, acts);
@@ -952,7 +969,9 @@ impl PropsPanel {
                     self.shadow(ui, cv, &theme, acts);
                 });
                 ui.horizontal(|ui| {
-                    self.font_combo(ui, cv, &tr("Fonte"), acts);
+                    // the color box after the list (40 wide, see swatch)
+                    let reserve = 40.0 + ui.spacing().item_spacing.x;
+                    self.font_combo(ui, cv, &tr("Fonte"), reserve, acts);
                     self.swatch(ui, cv, &theme, ColorTarget::TextColor, "", acts);
                 });
                 self.slider(ui, cv, C::FontSize, &tr("Tamanho da fonte"), 6, 200, true, acts);
@@ -1217,13 +1236,14 @@ impl PropsPanel {
         });
     }
 
-    fn font_combo(&mut self, ui: &mut egui::Ui, cv: &mut Canvas, label: &str, acts: &mut Vec<PropAction>) {
+    /// The font row; `reserve` is the width left free at its end for what follows it on the same line.
+    fn font_combo(&mut self, ui: &mut egui::Ui, cv: &mut Canvas, label: &str, reserve: f32, acts: &mut Vec<PropAction>) {
         ui.horizontal(|ui| {
             ui.add_sized([92.0, 20.0], egui::Label::new(label).truncate());
             let s = Self::cur(cv);
             let list = fonts();
             let rows = || list.iter().map(|f| snapui::droplist::ListItem::new(f.clone()).selected(f.eq_ignore_ascii_case(&s.font))).collect();
-            let r = snapui::widgets::combo(ui, "font", &s.font, (ui.available_width() - 4.0).max(80.0), None, rows, false);
+            let r = snapui::widgets::combo(ui, "font", &s.font, (ui.available_width() - 4.0 - reserve).max(80.0), None, rows, false);
             crate::panels::tag(ui, &r.response, "AnyCaptureProps.Font");
             if let Some(f) = r.picked.and_then(|i| list.get(i)).cloned() {
                 let mut s = s;
@@ -1264,7 +1284,10 @@ impl PropsPanel {
                     self.set_value(cv, C::AlignH(a), 1, true, acts);
                 }
             }
-            ui.add_space(6.0);
+        });
+        // the vertical alignment under the horizontal one: the six buttons don't fit in one row
+        ui.horizontal(|ui| {
+            ui.add_space(92.0 + ui.spacing().item_spacing.x);
             for (a, t) in [(0, "⤒"), (1, "↕"), (2, "⤓")] {
                 let on = self.value(cv, C::AlignV(a)) != 0;
                 let r = ui.add(egui::Button::new(t).selected(on).min_size(Vec2::new(24.0, 26.0)));

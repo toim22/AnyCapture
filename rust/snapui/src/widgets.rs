@@ -24,7 +24,11 @@ fn body() -> FontId {
 pub fn toggle(ui: &mut Ui, on: &mut bool, label: &str, width: f32) -> Response {
     let t = tokens();
     let en = ui.is_enabled();
-    let (rect, mut r) = ui.allocate_exact_size(vec2(width, 28.0), Sense::click());
+    let (tw, th) = (40.0, 20.0);
+    // a label too long for one line goes on to a second one, and the row grows with it
+    let wrap = (width - tw - 2.0 - 8.0).max(20.0);
+    let g = ui.painter().layout(label.to_owned(), body(), if en { t.text } else { t.text_off }, wrap);
+    let (rect, mut r) = ui.allocate_exact_size(vec2(width, (g.size().y + 8.0).max(28.0)), Sense::click());
     if r.clicked() {
         *on = !*on;
         r.mark_changed();
@@ -33,7 +37,6 @@ pub fn toggle(ui: &mut Ui, on: &mut bool, label: &str, width: f32) -> Response {
     if ui.is_rect_visible(rect) {
         let p = ui.painter();
         let k = ui.ctx().animate_bool_with_time(r.id, *on, 0.12);
-        let (tw, th) = (40.0, 20.0);
         let track = Rect::from_min_size(pos2(rect.right() - tw - 2.0, rect.center().y - th / 2.0), vec2(tw, th));
         let mut fill = lerp(t.switch_off, t.accent, k);
         if r.hovered() && en {
@@ -52,7 +55,6 @@ pub fn toggle(ui: &mut Ui, on: &mut bool, label: &str, width: f32) -> Response {
             p.rect_stroke(track.expand(3.0), CornerRadius::same(13), Stroke::new(1.5, t.text), StrokeKind::Outside);
         }
         let text_rect = Rect::from_min_max(rect.min, pos2(track.left() - 8.0, rect.bottom()));
-        let g = p.layout_no_wrap(label.to_owned(), body(), if en { t.text } else { t.text_off });
         p.with_clip_rect(text_rect).galley(pos2(rect.left(), rect.center().y - g.size().y / 2.0), g, t.text);
     }
     r
