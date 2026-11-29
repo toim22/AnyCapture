@@ -3217,6 +3217,7 @@ dependencies = [
  "egui-wgpu",
  "egui-winit",
  "egui_kittest",
+ "memmap2",
  "pollster",
  "snapcore",
  "wgpu",

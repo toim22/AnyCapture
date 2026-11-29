@@ -85,8 +85,14 @@ fn every_tools_properties_fit_the_panel_in_every_language() {
     snapui::fixed_look_for_tests();
     let lang = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lang");
     let mut bad = Vec::new();
-    // Chinese is left out: the interface fonts have no Chinese letters yet (snapui::install_fonts)
-    for (code, _) in snapcore::i18n::LANGUAGES.into_iter().filter(|(c, _)| *c != "zh") {
+    let fonts = std::path::Path::new(&std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into())).join("Fonts");
+    for (code, _) in snapcore::i18n::LANGUAGES {
+        // Windows Server (the CI runner) may lack the fonts of the Indic scripts and of Chinese (snapui::install_fonts)
+        let font = match code { "hi" | "bn" => Some("Nirmala.ttc"), "zh" => Some("msyh.ttc"), _ => None };
+        if let Some(f) = font.filter(|f| !fonts.join(f).exists()) {
+            eprintln!("{code} skipped: {f} is not installed");
+            continue;
+        }
         snapcore::i18n::load(code, &lang);
         for t in Tool::ALL {
             for draw in [false, true] {

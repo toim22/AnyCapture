@@ -280,8 +280,9 @@ Where the Rust version could not do a thing the way the C++ did, it was decided 
   version uses the plain Fluent grays and the accent for the controls.
 - The interface font is Inter (SIL Open Font License, `rust/resources/fonts`), built into the programs, instead of
   Segoe UI: the same text on every machine, drawn for screens. Windows' fonts fill in the scripts Inter lacks (Segoe
-  UI for Arabic and Urdu, Nirmala UI for Hindi and Bengali, Segoe UI Symbol and Emoji); GDI text (the native menus)
-  uses the same Inter, loaded with `AddFontMemResourceEx`.
+  UI for Arabic and Urdu, Nirmala UI for Hindi and Bengali, Segoe UI Symbol and Emoji, Microsoft YaHei UI for Chinese,
+  memory-mapped since it is 19 MB, in every language and first after Inter in the Chinese interface); GDI text (the
+  native menus) uses the same Inter, loaded with `AddFontMemResourceEx`.
 - egui draws a popup inside its window, so a drop-down list could not pass the window's edges as the C++
   `AnyCaptureComboList` did. The host draws the lists in a borderless window of their own, owned by the window they drop
   from (`snapui/src/droplist.rs`); without a host (the kittest tests) the same list is drawn inside the window.
@@ -333,7 +334,7 @@ the registry round trip, phase correlation, wand and inpainting, rendering of ev
 IPC between sender and receiver, MP4 recording, cutting and GIF from video, OCR and the panoramic stitching. The
 interface is tested with `egui_kittest` (`snapui/tests`, `anycapture/tests`), against images in `tests/snapshots`, in a
 fixed look (`snapui::fixed_look_for_tests`: the light theme and the default blue accent; the Inter font is built in,
-so it is the same everywhere; the text test of the Indic scripts is skipped where Nirmala UI is missing, as on the Windows Server runner).
+so it is the same everywhere; the text test of the scripts is skipped where Nirmala UI or Microsoft YaHei is missing, as on the Windows Server runner).
 
 The parts moved from C++ are checked against what the former C++ code gave, kept as data in `tests/data`
 (`rust/snapedit/tests/golden.rs` builds the same lines; a mismatch writes this build's to `rust/target/golden`): WebP

@@ -34,8 +34,8 @@ pub fn fixed_look() -> bool {
 
 /// The interface font: Inter (SIL Open Font License, rust/resources/fonts), drawn for screens and the same on every
 /// machine. Windows' own fonts follow it for the letters Inter lacks, so every language AnyCapture ships has its
-/// letters: Segoe UI (Arabic, Hebrew), Nirmala UI (Hindi, Bengali and the other Indic scripts), Segoe UI Symbol and
-/// Segoe UI Emoji.
+/// letters: Segoe UI (Arabic, Hebrew), Nirmala UI (Hindi, Bengali and the other Indic scripts), Segoe UI Symbol,
+/// Segoe UI Emoji and Microsoft YaHei UI (Chinese).
 pub const INTER: &[u8] = include_bytes!("../../resources/fonts/Inter-Regular.ttf");
 pub const INTER_MEDIUM: &[u8] = include_bytes!("../../resources/fonts/Inter-Medium.ttf");
 pub const INTER_SEMIBOLD: &[u8] = include_bytes!("../../resources/fonts/Inter-SemiBold.ttf");
@@ -47,28 +47,72 @@ pub fn semibold() -> FontFamily {
 
 pub fn install_fonts(ctx: &egui::Context) {
     static DEFS: OnceLock<FontDefinitions> = OnceLock::new();
-    ctx.set_fonts(DEFS.get_or_init(load_fonts).clone());
+    static ZH: OnceLock<FontDefinitions> = OnceLock::new();
+    // The language is chosen when the program starts (another one takes a restart); only the layout tests switch it
+    // within one process.
+    let defs = if snapcore::i18n::current() == "zh" {
+        ZH.get_or_init(|| load_fonts(true))
+    } else {
+        DEFS.get_or_init(|| load_fonts(false))
+    };
+    ctx.set_fonts(defs.clone());
 }
 
-/// The font files are read once per process; every window's Context shares them.
-fn load_fonts() -> FontDefinitions {
+/// The Chinese face: Microsoft YaHei UI, the second face of msyh.ttc (the first is Microsoft YaHei, with wider
+/// spacing for documents). Every language has it, because the list of languages in Options names Chinese in Chinese
+/// and the user's own text (file names, notes, captions) can be in Chinese whatever the interface's language. In the
+/// Chinese interface it comes right after Inter, so the punctuation Inter lacks matches the Chinese letters instead of
+/// coming from whichever Windows font happens to have it first.
+const YAHEI: &str = "Microsoft YaHei UI";
+
+/// Windows' fonts, opened once per process; every window's Context shares them.
+fn system_fonts() -> &'static [(&'static str, Arc<FontData>)] {
+    static FONTS: OnceLock<Vec<(&'static str, Arc<FontData>)>> = OnceLock::new();
+    FONTS.get_or_init(|| {
+        let dir = std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into()) + r"\Fonts\";
+        let mut fonts = Vec::new();
+        for (name, file) in [
+            ("Segoe UI", "segoeui.ttf"),
+            ("Nirmala UI", "Nirmala.ttc"),
+            ("Segoe UI Symbol", "seguisym.ttf"),
+            ("Segoe UI Emoji", "seguiemj.ttf"),
+            ("Consolas", "consola.ttf"),
+        ] {
+            let Ok(bytes) = std::fs::read(dir.clone() + file) else { continue };
+            fonts.push((name, Arc::new(FontData::from_owned(bytes))));
+        }
+        if let Some(font) = map_font(&(dir + "msyh.ttc"), 1) {
+            fonts.push((YAHEI, Arc::new(font)));
+        }
+        fonts
+    })
+}
+
+/// A font file mapped into memory instead of read: msyh.ttc is 19 MB, and mapped it costs about 0.1 ms instead of
+/// 7 ms and no memory of its own (only the pages of the letters drawn are read, and they stay in Windows' file cache).
+fn map_font(path: &str, index: u32) -> Option<FontData> {
+    let file = std::fs::File::open(path).ok()?;
+    // SAFETY: the view stays valid while the process lives, even if the file is deleted (Windows refuses to truncate a
+    // mapped file), and only installers write to the fonts folder.
+    let map = unsafe { memmap2::Mmap::map(&file) }.ok()?;
+    Some(FontData::from_blob(Arc::new(map), index))
+}
+
+/// The interface's families: Inter first, then Windows' fonts for the letters it lacks.
+fn load_fonts(zh: bool) -> FontDefinitions {
     let mut defs = FontDefinitions::default();
     for (name, bytes) in [("Inter", INTER), ("Inter Medium", INTER_MEDIUM), ("Inter SemiBold", INTER_SEMIBOLD)] {
         defs.font_data.insert(name.to_owned(), Arc::new(FontData::from_static(bytes)));
     }
-    let dir = std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into()) + r"\Fonts\";
     let mut fallbacks = Vec::new();
     let mut mono = Vec::new();
-    for (name, file) in [
-        ("Segoe UI", "segoeui.ttf"),
-        ("Nirmala UI", "Nirmala.ttc"),
-        ("Segoe UI Symbol", "seguisym.ttf"),
-        ("Segoe UI Emoji", "seguiemj.ttf"),
-        ("Consolas", "consola.ttf"),
-    ] {
-        let Ok(bytes) = std::fs::read(dir.clone() + file) else { continue };
-        defs.font_data.insert(name.to_owned(), Arc::new(FontData::from_owned(bytes)));
-        if name == "Consolas" { mono.push(name.to_owned()) } else { fallbacks.push(name.to_owned()) }
+    for (name, font) in system_fonts() {
+        defs.font_data.insert((*name).to_owned(), font.clone());
+        match *name {
+            "Consolas" => mono.push(name.to_string()),
+            YAHEI if zh => fallbacks.insert(0, name.to_string()),
+            _ => fallbacks.push(name.to_string()),
+        }
     }
     let body = std::iter::once(BODY_FACE.to_owned()).chain(fallbacks.iter().cloned());
     let prop = defs.families.entry(FontFamily::Proportional).or_default();
@@ -101,14 +145,15 @@ pub fn gdi_face() -> &'static str {
     "Inter"
 }
 
-/// Sample lines in the scripts that need shaping: Arabic and Urdu (right to left, joined letters) and Hindi and
-/// Bengali (conjuncts and vowel signs).
-pub const SCRIPT_SAMPLES: [(&str, &str); 5] = [
+/// Sample lines in the scripts Inter lacks: Arabic and Urdu (right to left, joined letters), Hindi and Bengali
+/// (conjuncts and vowel signs) and Chinese.
+pub const SCRIPT_SAMPLES: [(&str, &str); 6] = [
     ("pt", "Capturar a tela e salvar a imagem"),
     ("ar", "التقاط الشاشة وحفظ الصورة"),
     ("ur", "اسکرین کیپچر کریں"),
     ("hi", "स्क्रीन कैप्चर करें"),
     ("bn", "স্ক্রিন ক্যাপচার করুন"),
+    ("zh", "截取屏幕并保存图像"),
 ];
 
 pub fn script_probe(ui: &mut egui::Ui) {

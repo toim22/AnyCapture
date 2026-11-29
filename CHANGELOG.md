@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   tab sideways: the labels lost their first letters and the values their last ones. The vertical alignment now has a
   row of its own, the font list leaves room for the color, the stamp buttons go one under the other when their text
   doesn't fit side by side, and a switch whose label is too long wraps it onto a second line instead of cutting it.
+- **Chinese text shows up.** With the interface in Chinese, AnyCapture's and the Editor's windows drew empty boxes
+  instead of the letters, because none of their fonts had Chinese. They now use Windows' Microsoft YaHei UI for it, in
+  every language, so the list of languages in *Options* and Chinese file names or notes show up too.
 
 ## [0.5.1] — 2026-11-16
 
