@@ -3,6 +3,12 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.3] — 2026-11-29
+
+### Fixed
+- **The Editor's Layers tab stays under the tabs.** Its *Layers* heading was drawn over the *Properties* tab, so the
+  two names showed one on top of the other, and the list of layers started over the line under the tabs.
+
 ## [0.5.2] — 2026-11-29
 
 ### Fixed

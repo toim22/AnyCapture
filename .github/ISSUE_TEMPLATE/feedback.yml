@@ -21,4 +21,4 @@ body:
     id: version
     attributes:
       label: AnyCapture version
-      placeholder: "0.5.2"
+      placeholder: "0.5.3"
