@@ -3,7 +3,7 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.4] — 2026-11-29
 
 ### Added
 - **Save as works for videos.** *File › Save as…* (Ctrl+Shift+S) with a video open in the Editor saves it as MP4,
