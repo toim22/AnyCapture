@@ -26,6 +26,12 @@ fn harness(images: usize, videos: usize, opt: ExportOptions) -> Harness<'static,
     h
 }
 
+/// The runner's software GPU draws a few antialiased pixels of the card icons differently from a graphics card
+/// (2 to 4 in CI); a layout change moves far more pixels than this.
+fn loose() -> egui_kittest::SnapshotOptions {
+    egui_kittest::SnapshotOptions::new().max_failed_pixels(40)
+}
+
 /// The automation ids of the window's widgets.
 fn aids(h: &Harness<'_, ExportForm>) -> Vec<String> {
     h.query_all_by(|n| n.author_id().is_some_and(|a| a.starts_with("AnyCaptureExport.")))
@@ -56,7 +62,7 @@ fn images_only_show_the_image_options() {
     assert!(a.contains(&"AnyCaptureExport.ImageFormat".into()) && a.contains(&"AnyCaptureExport.JpegQuality".into()), "{a:?}");
     assert!(!a.iter().any(|x| x.contains("Video") || x.contains("Gif")), "{a:?}");
     assert_fits(&h);
-    h.snapshot("export_images");
+    h.snapshot_options("export_images", &loose());
 }
 
 #[test]
@@ -67,7 +73,7 @@ fn videos_only_show_the_video_options() {
     assert!(a.contains(&"AnyCaptureExport.VideoFormat".into()) && a.contains(&"AnyCaptureExport.GifFps".into()), "{a:?}");
     assert!(!a.iter().any(|x| x.contains("Image") || x.contains("Jpeg")), "{a:?}");
     assert_fits(&h);
-    h.snapshot("export_videos");
+    h.snapshot_options("export_videos", &loose());
 }
 
 #[test]
@@ -80,7 +86,7 @@ fn a_mix_shows_both_cards() {
     }
     assert!(!a.iter().any(|x| x.contains("Gif")), "MP4 has no GIF options: {a:?}");
     assert_fits(&h);
-    h.snapshot("export_mixed");
+    h.snapshot_options("export_mixed", &loose());
 }
 
 #[test]
