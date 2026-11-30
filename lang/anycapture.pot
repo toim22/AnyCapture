@@ -69,7 +69,7 @@ msgstr ""
 msgid "Novo preset"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:120 rust/anycapture/src/dialogs.rs:139 rust/snapedit/src/props.rs:587 rust/snapedit/src/props.rs:593 …
+#: rust/anycapture/src/dialogs.rs:120 rust/anycapture/src/dialogs.rs:139 rust/snapedit/src/props.rs:604 rust/snapedit/src/props.rs:610 …
 msgid " (cópia)"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid ""
 "•  \"Novo preset com as configurações atuais\" salva o que está na janela agora."
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:182 rust/anycapture/src/main.rs:559 rust/anycapture/src/main.rs:588 rust/anycapture/src/window.rs:782 …
+#: rust/anycapture/src/dialogs.rs:182 rust/anycapture/src/main.rs:564 rust/anycapture/src/main.rs:593 rust/anycapture/src/window.rs:782 …
 msgid "Presets"
 msgstr ""
 
@@ -180,11 +180,11 @@ msgstr ""
 msgid "Atalhos globais"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:386 rust/anycapture/src/main.rs:558 rust/anycapture/src/main.rs:588 rust/anycapture/src/window.rs:237
+#: rust/anycapture/src/dialogs.rs:386 rust/anycapture/src/main.rs:563 rust/anycapture/src/main.rs:593 rust/anycapture/src/window.rs:237
 msgid "Capturar imagem"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:387 rust/anycapture/src/main.rs:558 rust/anycapture/src/main.rs:588 rust/anycapture/src/window.rs:238
+#: rust/anycapture/src/dialogs.rs:387 rust/anycapture/src/main.rs:563 rust/anycapture/src/main.rs:593 rust/anycapture/src/window.rs:238
 msgid "Gravar vídeo"
 msgstr ""
 
@@ -196,7 +196,7 @@ msgstr ""
 msgid "Parar vídeo"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:390 rust/anycapture/src/main.rs:564 rust/anycapture/src/window.rs:244
+#: rust/anycapture/src/dialogs.rs:390 rust/anycapture/src/main.rs:569 rust/anycapture/src/window.rs:244
 msgid "Conta-gotas de tela"
 msgstr ""
 
@@ -204,11 +204,11 @@ msgstr ""
 msgid "Capturar e fixar na tela"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:392 rust/anycapture/src/main.rs:896 rust/anycapture/src/window.rs:232
+#: rust/anycapture/src/dialogs.rs:392 rust/anycapture/src/main.rs:901 rust/anycapture/src/window.rs:232
 msgid "Fixar da área de transferência"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:393 rust/anycapture/src/main.rs:570 rust/anycapture/src/window.rs:248
+#: rust/anycapture/src/dialogs.rs:393 rust/anycapture/src/main.rs:575 rust/anycapture/src/window.rs:248
 msgid "Foco de tela (apresentações)"
 msgstr ""
 
@@ -420,7 +420,7 @@ msgstr ""
 msgid "O novo idioma vale depois que o AnyCapture e o Editor reiniciarem. Reiniciar agora?"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:503 rust/anycapture/src/interval.rs:108 rust/anycapture/src/window.rs:576 rust/snapedit/src/app/extras.rs:793 …
+#: rust/anycapture/src/dialogs.rs:503 rust/anycapture/src/interval.rs:108 rust/anycapture/src/window.rs:576 rust/snapedit/src/export.rs:226 …
 msgid "Formato"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "Salvar em arquivo"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:528 rust/snapedit/src/panels.rs:64 rust/snapedit/src/app/docs.rs:572
+#: rust/anycapture/src/dialogs.rs:528 rust/snapedit/src/panels.rs:74 rust/snapedit/src/app/docs.rs:584
 msgid "Programa"
 msgstr ""
 
@@ -452,7 +452,7 @@ msgstr ""
 msgid "A captura é aberta nesse programa (ex.: mspaint.exe)."
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:529 rust/snapedit/src/panels.rs:64
+#: rust/anycapture/src/dialogs.rs:529 rust/snapedit/src/panels.rs:74
 msgid "Abrir em um programa externo"
 msgstr ""
 
@@ -488,7 +488,7 @@ msgstr ""
 msgid "Região fixa"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:582 rust/snapedit/src/app/video.rs:455
+#: rust/anycapture/src/dialogs.rs:582 rust/snapedit/src/export.rs:255 rust/snapedit/src/app/video.rs:512
 msgid "Quadros por segundo"
 msgstr ""
 
@@ -648,7 +648,7 @@ msgstr ""
 msgid "Posição"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:668 rust/anycapture/src/dialogs.rs:677 rust/snapedit/src/effects.rs:141 rust/snapedit/src/props.rs:1004 …
+#: rust/anycapture/src/dialogs.rs:668 rust/anycapture/src/dialogs.rs:677 rust/snapedit/src/effects.rs:141 rust/snapedit/src/props.rs:1023 …
 msgid "Tolerância"
 msgstr ""
 
@@ -656,7 +656,7 @@ msgstr ""
 msgid "Escala (%)"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:672 rust/snapedit/src/effects.rs:115 rust/snapedit/src/props.rs:1247
+#: rust/anycapture/src/dialogs.rs:672 rust/snapedit/src/effects.rs:115 rust/snapedit/src/props.rs:1267
 msgid "Estilo"
 msgstr ""
 
@@ -700,7 +700,7 @@ msgstr ""
 msgid "Saturação"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:680 rust/snapedit/src/panels.rs:82 rust/snapedit/src/app/commands.rs:639
+#: rust/anycapture/src/dialogs.rs:680 rust/snapedit/src/panels.rs:92 rust/snapedit/src/app/commands.rs:639
 msgid "Girar"
 msgstr ""
 
@@ -732,7 +732,7 @@ msgstr ""
 msgid "Gravada nos arquivos salvos (PNG, JPEG, TIFF, BMP)."
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:685 rust/snapedit/src/app/extras.rs:112 rust/snapedit/src/app/windows_aux.rs:798
+#: rust/anycapture/src/dialogs.rs:685 rust/snapedit/src/app/extras.rs:112 rust/snapedit/src/app/windows_aux.rs:868
 msgid "Fundo"
 msgstr ""
 
@@ -768,7 +768,7 @@ msgstr ""
 msgid "Original"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:691 rust/snapedit/src/props.rs:1258 rust/snapedit/src/app/extras.rs:127 rust/snapedit/src/app/extras.rs:533
+#: rust/anycapture/src/dialogs.rs:691 rust/snapedit/src/props.rs:1278 rust/snapedit/src/app/extras.rs:127 rust/snapedit/src/app/extras.rs:533
 msgid "Alinhamento"
 msgstr ""
 
@@ -780,7 +780,7 @@ msgstr ""
 msgid "Embelezar"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:662 rust/snapedit/src/effects.rs:98 rust/snapedit/src/props.rs:894 rust/snapedit/src/props.rs:917 …
+#: rust/anycapture/src/dialogs.rs:662 rust/snapedit/src/effects.rs:98 rust/snapedit/src/props.rs:911 rust/snapedit/src/props.rs:934 …
 msgid "Cor"
 msgstr ""
 
@@ -844,11 +844,11 @@ msgstr ""
 msgid "Papel de parede"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:685 rust/anycapture/src/share.rs:53 rust/anycapture/src/window.rs:304 rust/snapedit/src/panels.rs:399 …
+#: rust/anycapture/src/dialogs.rs:685 rust/anycapture/src/share.rs:53 rust/anycapture/src/window.rs:304 rust/snapedit/src/panels.rs:409 …
 msgid "Imagem"
 msgstr ""
 
-#: rust/anycapture/src/dialogs.rs:685 rust/snapedit/src/app/commands.rs:712 rust/snapedit/src/app/docs.rs:359 rust/snapedit/src/app/extras.rs:112
+#: rust/anycapture/src/dialogs.rs:685 rust/snapedit/src/app/commands.rs:712 rust/snapedit/src/app/docs.rs:363 rust/snapedit/src/app/extras.rs:112
 msgid "Transparente"
 msgstr ""
 
@@ -885,11 +885,11 @@ msgstr ""
 msgid "Janelas como objetos"
 msgstr ""
 
-#: rust/anycapture/src/engine.rs:479 rust/snapedit/src/app/docs.rs:345
+#: rust/anycapture/src/engine.rs:479 rust/snapedit/src/app/docs.rs:349
 msgid "A área de transferência não contém imagem."
 msgstr ""
 
-#: rust/anycapture/src/engine.rs:483 rust/anycapture/src/pins.rs:1139 rust/snapcore/src/presets.rs:68 rust/snapedit/src/panels.rs:65 …
+#: rust/anycapture/src/engine.rs:483 rust/anycapture/src/pins.rs:1139 rust/snapcore/src/presets.rs:68 rust/snapedit/src/panels.rs:75 …
 msgid "Área de transferência"
 msgstr ""
 
@@ -955,7 +955,7 @@ msgstr ""
 msgid "Clique para abrir no Editor."
 msgstr ""
 
-#: rust/anycapture/src/engine.rs:953 rust/anycapture/src/quick.rs:58 rust/snapedit/src/app/windows_aux.rs:514 rust/snapedit/src/app/windows_aux.rs:718 …
+#: rust/anycapture/src/engine.rs:953 rust/anycapture/src/quick.rs:58 rust/snapedit/src/app/windows_aux.rs:584 rust/snapedit/src/app/windows_aux.rs:788 …
 msgid "Fechar"
 msgstr ""
 
@@ -963,11 +963,7 @@ msgstr ""
 msgid "Imagens e documentos|*.snap;*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.ico;*.webp;*.avif;*.heic;*.heif;*.mp4|Documento AnyCapture (*.snap)|*.snap|Vídeo MP4 (*.mp4)|*.mp4|Todos os arquivos (*.*)|*.*|"
 msgstr ""
 
-#: rust/anycapture/src/hotkeys.rs:51 rust/snapedit/src/app/extras.rs:1086
-msgid "(nenhum)"
-msgstr ""
-
-#: rust/anycapture/src/hotkeys.rs:60 rust/anycapture/src/hotkeys.rs:298 rust/anycapture/tests/window.rs:40
+#: rust/anycapture/src/hotkeys.rs:274 rust/anycapture/tests/window.rs:40 rust/snapui/src/form.rs:189
 msgid "Print Screen"
 msgstr ""
 
@@ -1129,148 +1125,148 @@ msgstr ""
 msgid "O atalho do preset \"%s\" já está em uso por outra ação."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:558 rust/anycapture/src/main.rs:588
+#: rust/anycapture/src/main.rs:563 rust/anycapture/src/main.rs:593
 msgid "Abrir a janela de captura"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:559 rust/anycapture/src/window.rs:213
+#: rust/anycapture/src/main.rs:564 rust/anycapture/src/window.rs:213
 msgid "Abrir o Editor"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:559
+#: rust/anycapture/src/main.rs:564
 msgid "Sair"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:560 rust/anycapture/src/pins.rs:613 rust/anycapture/src/quick.rs:298 rust/anycapture/src/window.rs:44 …
+#: rust/anycapture/src/main.rs:565 rust/anycapture/src/pins.rs:613 rust/anycapture/src/quick.rs:298 rust/anycapture/src/window.rs:44 …
 msgid "Ler código QR"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:561 rust/anycapture/src/window.rs:253
+#: rust/anycapture/src/main.rs:566 rust/anycapture/src/window.rs:253
 msgid "Mostrar o One Click"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:563
+#: rust/anycapture/src/main.rs:568
 #, c-format
 msgid "Imagens fixadas (%zu)"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:563
+#: rust/anycapture/src/main.rs:568
 msgid "Imagens fixadas"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:564 rust/anycapture/src/window.rs:249
+#: rust/anycapture/src/main.rs:569 rust/anycapture/src/window.rs:249
 msgid "Gravar só o áudio"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:566
+#: rust/anycapture/src/main.rs:571
 #, c-format
 msgid "Parar a captura por intervalo (%d)"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:568 rust/anycapture/src/window.rs:247
+#: rust/anycapture/src/main.rs:573 rust/anycapture/src/window.rs:247
 msgid "Captura por intervalo…"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:570
+#: rust/anycapture/src/main.rs:575
 msgid "Abrir o Editor depois da captura"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:570 rust/anycapture/src/window.rs:226
+#: rust/anycapture/src/main.rs:575 rust/anycapture/src/window.rs:226
 msgid "Opções…"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:588
+#: rust/anycapture/src/main.rs:593
 msgid "Ocultar o One Click"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:674
+#: rust/anycapture/src/main.rs:679
 msgid "AnyCapture — linha de comando"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:704
+#: rust/anycapture/src/main.rs:709
 msgid "/region espera x,y,largura,altura (ex.: /region 100,100,800,600)."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:716
+#: rust/anycapture/src/main.rs:721
 msgid "Nenhuma janela com esse título: "
 msgstr ""
 
-#: rust/anycapture/src/main.rs:728
+#: rust/anycapture/src/main.rs:733
 #, c-format
 msgid "Monitor %d não existe (há %zu)."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:748
+#: rust/anycapture/src/main.rs:753
 msgid "Não foi possível fixar: "
 msgstr ""
 
-#: rust/anycapture/src/main.rs:884 rust/snapcore/src/office.rs:181
+#: rust/anycapture/src/main.rs:889 rust/snapcore/src/office.rs:181
 #, c-format
 msgid "O %s não está instalado neste computador (ou é a versão da Microsoft Store, sem automação)."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:896 rust/anycapture/src/window.rs:233
+#: rust/anycapture/src/main.rs:901 rust/anycapture/src/window.rs:233
 msgid "Fixar um arquivo…"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:896 rust/anycapture/src/window.rs:231
+#: rust/anycapture/src/main.rs:901 rust/anycapture/src/window.rs:231
 msgid "Capturar e fixar"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:896
+#: rust/anycapture/src/main.rs:901
 msgid "Mostrar todas"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:897
+#: rust/anycapture/src/main.rs:902
 msgid "Ocultar todas"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:897 rust/anycapture/src/quick.rs:300 rust/anycapture/src/window.rs:234
+#: rust/anycapture/src/main.rs:902 rust/anycapture/src/quick.rs:300 rust/anycapture/src/window.rs:234
 msgid "Fechar todas"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:897
+#: rust/anycapture/src/main.rs:902
 msgid "Desligar \"atravessar cliques\""
 msgstr ""
 
-#: rust/anycapture/src/main.rs:897
+#: rust/anycapture/src/main.rs:902
 msgid "Reabrir a última fechada"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:898
+#: rust/anycapture/src/main.rs:903
 msgid "Histórico"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:943 rust/snapedit/src/app/extras.rs:328
+#: rust/anycapture/src/main.rs:948 rust/snapedit/src/app/extras.rs:328
 msgid "O manual não foi encontrado:\n"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:984
+#: rust/anycapture/src/main.rs:989
 msgid " — captura de tela e gravação de vídeo"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:985 rust/snapedit/src/app/commands.rs:449
+#: rust/anycapture/src/main.rs:990 rust/snapedit/src/app/commands.rs:449
 msgid "Software livre sob a GNU General Public License versão 3."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:988 rust/anycapture/src/window.rs:264
+#: rust/anycapture/src/main.rs:993 rust/anycapture/src/window.rs:264
 msgid "Sobre o AnyCapture"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:1027 rust/anycapture/src/main.rs:1101 rust/anycapture/src/main.rs:1187
+#: rust/anycapture/src/main.rs:1032 rust/anycapture/src/main.rs:1106 rust/anycapture/src/main.rs:1192
 msgid "AnyCapture — clique para capturar"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:1047
+#: rust/anycapture/src/main.rs:1052
 msgid "AnyCapture — gravação recuperada"
 msgstr ""
 
-#: rust/anycapture/src/main.rs:1048
+#: rust/anycapture/src/main.rs:1053
 #, c-format
 msgid "%zu gravação(ões) interrompida(s) foi(ram) recuperada(s) na biblioteca."
 msgstr ""
 
-#: rust/anycapture/src/main.rs:1185
+#: rust/anycapture/src/main.rs:1190
 #, c-format
 msgid "AnyCapture — captura por intervalo: %d imagem(ns)"
 msgstr ""
@@ -1291,7 +1287,7 @@ msgstr ""
 msgid "Salvar a imagem fixada"
 msgstr ""
 
-#: rust/anycapture/src/pins.rs:429 rust/anycapture/src/quick.rs:255 rust/snapedit/src/app/docs.rs:322
+#: rust/anycapture/src/pins.rs:429 rust/anycapture/src/quick.rs:255 rust/snapedit/src/app/docs.rs:326
 msgid "Não foi possível salvar:\n"
 msgstr ""
 
@@ -1323,7 +1319,7 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-#: rust/anycapture/src/pins.rs:612 rust/snapedit/src/effects.rs:103 rust/snapedit/src/effects.rs:151 rust/snapedit/src/props.rs:899 …
+#: rust/anycapture/src/pins.rs:612 rust/snapedit/src/effects.rs:103 rust/snapedit/src/effects.rs:151 rust/snapedit/src/props.rs:916 …
 msgid "Opacidade"
 msgstr ""
 
@@ -1411,11 +1407,11 @@ msgstr ""
 msgid "Salvar o vídeo"
 msgstr ""
 
-#: rust/anycapture/src/quick.rs:241 rust/snapedit/src/app/video.rs:413
+#: rust/anycapture/src/quick.rs:241 rust/snapedit/src/app/video.rs:413 rust/snapedit/src/app/video.rs:470
 msgid "Vídeo MP4 (*.mp4)|*.mp4|"
 msgstr ""
 
-#: rust/anycapture/src/quick.rs:247 rust/snapedit/src/panels.rs:76 rust/snapedit/src/panels.rs:259 rust/snapedit/src/app/docs.rs:262
+#: rust/anycapture/src/quick.rs:247 rust/snapedit/src/panels.rs:86 rust/snapedit/src/panels.rs:269 rust/snapedit/src/app/docs.rs:266 …
 msgid "Salvar como"
 msgstr ""
 
@@ -1427,7 +1423,7 @@ msgstr ""
 msgid "Enviar (upload) e copiar o link"
 msgstr ""
 
-#: rust/anycapture/src/quick.rs:53 rust/snapedit/src/app/windows_aux.rs:896
+#: rust/anycapture/src/quick.rs:53 rust/snapedit/src/app/windows_aux.rs:966
 msgid "Copiar"
 msgstr ""
 
@@ -1464,7 +1460,7 @@ msgstr ""
 msgid "Tamanho da seleção"
 msgstr ""
 
-#: rust/anycapture/src/select.rs:677 rust/anycapture/src/engine/scroll.rs:387 rust/snapedit/src/effects.rs:643 rust/snapedit/src/app/windows_aux.rs:601 …
+#: rust/anycapture/src/select.rs:677 rust/anycapture/src/engine/scroll.rs:387 rust/snapedit/src/effects.rs:643 rust/snapedit/src/export.rs:199 …
 msgid "Cancelar"
 msgstr ""
 
@@ -1509,7 +1505,7 @@ msgstr ""
 msgid "ok"
 msgstr ""
 
-#: rust/anycapture/src/select.rs:674 rust/snapedit/src/app/windows_aux.rs:604 rust/snapui/src/form.rs:461
+#: rust/anycapture/src/select.rs:674 rust/snapedit/src/app/windows_aux.rs:674 rust/snapui/src/form.rs:585
 msgid "OK"
 msgstr ""
 
@@ -1622,7 +1618,7 @@ msgstr ""
 msgid "Nenhum"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:44 rust/snapedit/src/panels.rs:62
+#: rust/anycapture/src/window.rs:44 rust/snapedit/src/panels.rs:72
 msgid "Arquivo"
 msgstr ""
 
@@ -1682,7 +1678,7 @@ msgstr ""
 msgid "Repetir a última captura"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:241 rust/snapedit/src/app/docs.rs:348
+#: rust/anycapture/src/window.rs:241 rust/snapedit/src/app/docs.rs:352
 msgid "Da área de transferência"
 msgstr ""
 
@@ -1832,11 +1828,11 @@ msgstr ""
 msgid "%d segundos"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:642 rust/snapedit/src/panels.rs:244
+#: rust/anycapture/src/window.rs:642 rust/snapedit/src/panels.rs:254
 msgid "Gravar"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:642 rust/snapedit/src/panels.rs:243
+#: rust/anycapture/src/window.rs:642 rust/snapedit/src/panels.rs:253
 msgid "Capturar"
 msgstr ""
 
@@ -1864,11 +1860,11 @@ msgstr ""
 msgid "Atalho…"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:752 rust/snapedit/src/panels.rs:77 rust/snapedit/src/props.rs:591
+#: rust/anycapture/src/window.rs:752 rust/snapedit/src/panels.rs:87 rust/snapedit/src/props.rs:608
 msgid "Duplicar"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:754 rust/snapedit/src/effects.rs:544 rust/snapedit/src/props.rs:618
+#: rust/anycapture/src/window.rs:754 rust/snapedit/src/effects.rs:544 rust/snapedit/src/props.rs:635
 msgid "Excluir"
 msgstr ""
 
@@ -1876,7 +1872,7 @@ msgstr ""
 msgid "Novo preset…"
 msgstr ""
 
-#: rust/anycapture/src/window.rs:795 rust/snapedit/src/props.rs:860
+#: rust/anycapture/src/window.rs:795 rust/snapedit/src/props.rs:877
 msgid "Ajuda"
 msgstr ""
 
@@ -2096,11 +2092,11 @@ msgstr ""
 msgid "Falha ao codificar WebP."
 msgstr ""
 
-#: rust/snapcore/src/doc.rs:587 rust/snapedit/src/props.rs:1750
+#: rust/snapcore/src/doc.rs:587 rust/snapedit/src/props.rs:1773
 msgid "L"
 msgstr ""
 
-#: rust/snapcore/src/i18n.rs:374 rust/snapedit/src/panels.rs:74 rust/snapedit/src/tray.rs:314 rust/snapedit/src/app/commands.rs:91
+#: rust/snapcore/src/i18n.rs:380 rust/snapedit/src/panels.rs:84 rust/snapedit/src/tray.rs:314 rust/snapedit/src/app/commands.rs:91
 msgid "Abrir"
 msgstr ""
 
@@ -2260,7 +2256,7 @@ msgstr ""
 msgid "Falha ao gravar quadro de vídeo."
 msgstr ""
 
-#: rust/snapcore/src/recorder.rs:1645 rust/snapedit/src/props.rs:1750 rust/snapedit/src/styles.rs:788 rust/snapedit/src/styles.rs:795 …
+#: rust/snapcore/src/recorder.rs:1645 rust/snapedit/src/props.rs:1773 rust/snapedit/src/styles.rs:788 rust/snapedit/src/styles.rs:795 …
 msgid "A"
 msgstr ""
 
@@ -2383,7 +2379,7 @@ msgstr ""
 msgid "Não foi possível ler o arquivo."
 msgstr ""
 
-#: rust/snapcore/src/upload.rs:951 rust/snapedit/src/app/windows_aux.rs:292
+#: rust/snapcore/src/upload.rs:951 rust/snapedit/src/app/windows_aux.rs:313
 msgid "Não foi possível preparar a imagem."
 msgstr ""
 
@@ -2502,7 +2498,7 @@ msgstr ""
 msgid "Selecione 3 ou mais objetos para distribuir."
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:1887 rust/snapedit/src/app/docs.rs:616 rust/snapedit/src/app/extras.rs:614
+#: rust/snapedit/src/canvas.rs:1887 rust/snapedit/src/app/docs.rs:628 rust/snapedit/src/app/extras.rs:614
 msgid "OCR indisponível: "
 msgstr ""
 
@@ -2534,27 +2530,27 @@ msgstr ""
 msgid "Mover"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:69 rust/snapedit/src/panels.rs:381
+#: rust/snapedit/src/canvas.rs:69 rust/snapedit/src/panels.rs:391
 msgid "Seta"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:70 rust/snapedit/src/panels.rs:382
+#: rust/snapedit/src/canvas.rs:70 rust/snapedit/src/panels.rs:392
 msgid "Linha"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:71 rust/snapedit/src/props.rs:1608
+#: rust/snapedit/src/canvas.rs:71 rust/snapedit/src/props.rs:1631
 msgid "Forma"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:72 rust/snapedit/src/panels.rs:383
+#: rust/snapedit/src/canvas.rs:72 rust/snapedit/src/panels.rs:393
 msgid "Caneta"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:73 rust/snapedit/src/panels.rs:384
+#: rust/snapedit/src/canvas.rs:73 rust/snapedit/src/panels.rs:394
 msgid "Marcador"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:75 rust/snapedit/src/panels.rs:386
+#: rust/snapedit/src/canvas.rs:75 rust/snapedit/src/panels.rs:396
 msgid "Balão"
 msgstr ""
 
@@ -2562,7 +2558,7 @@ msgstr ""
 msgid "Passos"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:77 rust/snapedit/src/panels.rs:392 rust/snapedit/src/stamps.rs:234
+#: rust/snapedit/src/canvas.rs:77 rust/snapedit/src/panels.rs:402 rust/snapedit/src/stamps.rs:234
 msgid "Carimbo"
 msgstr ""
 
@@ -2570,11 +2566,11 @@ msgstr ""
 msgid "Ocultar"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:79 rust/snapedit/src/effects.rs:143 rust/snapedit/src/panels.rs:397
+#: rust/snapedit/src/canvas.rs:79 rust/snapedit/src/effects.rs:143 rust/snapedit/src/panels.rs:407
 msgid "Destaque"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:80 rust/snapedit/src/panels.rs:398
+#: rust/snapedit/src/canvas.rs:80 rust/snapedit/src/panels.rs:408
 msgid "Lupa"
 msgstr ""
 
@@ -2598,15 +2594,15 @@ msgstr ""
 msgid "Recortar faixa"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:86 rust/snapedit/src/props.rs:995
+#: rust/snapedit/src/canvas.rs:86 rust/snapedit/src/props.rs:1014
 msgid "Conta-gotas"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:87 rust/snapedit/src/props.rs:479
+#: rust/snapedit/src/canvas.rs:87 rust/snapedit/src/props.rs:484
 msgid "Favoritos"
 msgstr ""
 
-#: rust/snapedit/src/canvas.rs:88 rust/snapedit/src/props.rs:1103
+#: rust/snapedit/src/canvas.rs:88 rust/snapedit/src/props.rs:1122
 msgid "Varinha mágica"
 msgstr ""
 
@@ -2681,7 +2677,7 @@ msgstr ""
 msgid "Chave de API"
 msgstr ""
 
-#: rust/snapedit/src/edtools.rs:220 rust/snapedit/src/edtools.rs:726 rust/snapedit/src/panels.rs:63
+#: rust/snapedit/src/edtools.rs:220 rust/snapedit/src/edtools.rs:726 rust/snapedit/src/panels.rs:73
 msgid "E-mail"
 msgstr ""
 
@@ -2729,7 +2725,7 @@ msgstr ""
 msgid "Bordas e sombras"
 msgstr ""
 
-#: rust/snapedit/src/effects.rs:97 rust/snapedit/src/props.rs:898 rust/snapedit/src/props.rs:921 rust/snapedit/src/props.rs:1043
+#: rust/snapedit/src/effects.rs:97 rust/snapedit/src/props.rs:915 rust/snapedit/src/props.rs:938 rust/snapedit/src/props.rs:1062
 msgid "Largura"
 msgstr ""
 
@@ -2741,7 +2737,7 @@ msgstr ""
 msgid "Deslocamento"
 msgstr ""
 
-#: rust/snapedit/src/effects.rs:102 rust/snapedit/src/effects.rs:124 rust/snapedit/src/effects.rs:145 rust/snapedit/src/panels.rs:395 …
+#: rust/snapedit/src/effects.rs:102 rust/snapedit/src/effects.rs:124 rust/snapedit/src/effects.rs:145 rust/snapedit/src/panels.rs:405 …
 msgid "Desfoque"
 msgstr ""
 
@@ -2801,7 +2797,7 @@ msgstr ""
 msgid "Cinza, sépia, inverter, P&B, relevo, mosaico, nitidez, desfoque."
 msgstr ""
 
-#: rust/snapedit/src/effects.rs:123 rust/snapedit/src/effects.rs:128 rust/snapedit/src/effects.rs:137 rust/snapedit/src/app/video.rs:457
+#: rust/snapedit/src/effects.rs:123 rust/snapedit/src/effects.rs:128 rust/snapedit/src/effects.rs:137 rust/snapedit/src/export.rs:259 …
 msgid "Cores"
 msgstr ""
 
@@ -2817,7 +2813,7 @@ msgstr ""
 msgid "Nitidez"
 msgstr ""
 
-#: rust/snapedit/src/effects.rs:126 rust/snapedit/src/props.rs:1073 rust/snapedit/src/props.rs:1078
+#: rust/snapedit/src/effects.rs:126 rust/snapedit/src/props.rs:1092 rust/snapedit/src/props.rs:1097
 msgid "Intensidade"
 msgstr ""
 
@@ -2881,7 +2877,7 @@ msgstr ""
 msgid "Faixa de texto em cima ou embaixo; aceita {date} e {time}."
 msgstr ""
 
-#: rust/snapedit/src/effects.rs:159 rust/snapedit/src/props.rs:1010
+#: rust/snapedit/src/effects.rs:159 rust/snapedit/src/props.rs:1029
 msgid "Cor do texto"
 msgstr ""
 
@@ -2903,6 +2899,71 @@ msgstr ""
 
 #: rust/snapedit/src/effects.rs:345
 msgid "Chanfrado"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:154
+#, c-format
+msgid "Exportar %zu item(ns)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:194
+msgid "Exportar"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:210 rust/snapedit/src/stamps.rs:216 rust/snapedit/src/app/extras.rs:56 rust/snapedit/src/app/extras.rs:875
+msgid "Imagens"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:214
+msgid "Vídeos"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:217
+msgid "Exportar como ZIP (todos juntos em um arquivo)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:231 rust/snapedit/src/app/docs.rs:276
+msgid "Qualidade JPEG (1–100)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:233 rust/snapedit/src/app/docs.rs:283
+msgid "Sem perdas (ideal para capturas de tela)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:236 rust/snapedit/src/app/docs.rs:284
+msgid "Qualidade com perdas (1–100)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:239 rust/snapedit/src/app/docs.rs:296
+msgid "Qualidade AVIF (1–100)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:245
+msgid "MP4 (como gravado)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:245
+msgid "GIF animado"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:256
+msgid "Largura máxima (px)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:257 rust/snapedit/src/app/video.rs:514
+msgid "256 cores"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:257 rust/snapedit/src/app/video.rs:514
+msgid "16 cores (arquivo menor)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:265 rust/snapedit/src/app/video.rs:515
+msgid "Pontilhado (dithering)"
+msgstr ""
+
+#: rust/snapedit/src/export.rs:267 rust/snapedit/src/app/video.rs:516
+msgid "Quadros delta (só o que mudou)"
 msgstr ""
 
 #: rust/snapedit/src/menu.rs:20
@@ -3505,882 +3566,882 @@ msgstr ""
 msgid "Configurar o &upload…"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:210
+#: rust/snapedit/src/panels.rs:220
 msgid "Efeito: "
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:210
+#: rust/snapedit/src/panels.rs:220
 msgid " — abre os ajustes no painel de efeitos"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:324
+#: rust/snapedit/src/panels.rs:334
 msgid "Mais"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:387
+#: rust/snapedit/src/panels.rs:397
 #, c-format
 msgid "Passo %s"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:396 rust/snapedit/src/props.rs:1063
+#: rust/snapedit/src/panels.rs:406 rust/snapedit/src/props.rs:1082
 msgid "Pixelado"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:399
+#: rust/snapedit/src/panels.rs:409
 msgid "Peça solta"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:400
+#: rust/snapedit/src/panels.rs:410
 #, c-format
 msgid "Grupo (%zu)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:401
+#: rust/snapedit/src/panels.rs:411
 msgid "Link: "
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:423 rust/snapedit/src/app/mod.rs:457
+#: rust/snapedit/src/panels.rs:435 rust/snapedit/src/app/mod.rs:457 rust/snapedit/tests/layers_panel.rs:44
 msgid "Camadas"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:425
+#: rust/snapedit/src/panels.rs:437
 msgid "Nenhuma imagem aberta."
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:430
+#: rust/snapedit/src/panels.rs:442
 msgid "Os objetos desenhados (setas, textos, formas…) aparecem aqui, do mais à frente ao mais atrás."
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:438
+#: rust/snapedit/src/panels.rs:450
 msgid "Mostrar ou ocultar"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:443
+#: rust/snapedit/src/panels.rs:455
 msgid "Bloquear ou desbloquear"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:464 rust/snapedit/src/props.rs:1814
+#: rust/snapedit/src/panels.rs:476 rust/snapedit/src/props.rs:1837
 msgid "Enviar para trás"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:467 rust/snapedit/src/props.rs:1813
+#: rust/snapedit/src/panels.rs:479 rust/snapedit/src/props.rs:1836
 msgid "Trazer para a frente"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:473
+#: rust/snapedit/src/panels.rs:485
 msgid "Fundo (imagem)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:62
+#: rust/snapedit/src/panels.rs:72
 msgid "Salvar como arquivo (PNG, JPG, PDF…)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:63
+#: rust/snapedit/src/panels.rs:73
 msgid "Enviar por e-mail"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:65
+#: rust/snapedit/src/panels.rs:75
 msgid "Copiar a imagem inteira"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:66
+#: rust/snapedit/src/panels.rs:76
 msgid "Impressora"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:66
+#: rust/snapedit/src/panels.rs:76
 msgid "Imprimir a imagem"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:70
+#: rust/snapedit/src/panels.rs:80
 msgid "Desfazer"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:70
+#: rust/snapedit/src/panels.rs:80
 msgid "Desfazer (Ctrl+Z)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:71
+#: rust/snapedit/src/panels.rs:81
 msgid "Refazer"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:71
+#: rust/snapedit/src/panels.rs:81
 msgid "Refazer (Ctrl+Y)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:72 rust/snapedit/src/app/docs.rs:361 rust/snapedit/src/app/docs.rs:366
+#: rust/snapedit/src/panels.rs:82 rust/snapedit/src/app/docs.rs:365 rust/snapedit/src/app/docs.rs:370
 msgid "Nova imagem"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:72
+#: rust/snapedit/src/panels.rs:82
 msgid "Nova imagem em branco"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:73
+#: rust/snapedit/src/panels.rs:83
 msgid "Da área de transf."
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:73
+#: rust/snapedit/src/panels.rs:83
 msgid "Nova imagem da área de transferência"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:74
+#: rust/snapedit/src/panels.rs:84
 msgid "Abrir arquivo (Ctrl+O)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:75 rust/snapedit/src/app/windows_aux.rs:771
+#: rust/snapedit/src/panels.rs:85 rust/snapedit/src/app/windows_aux.rs:841
 msgid "Salvar"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:75
+#: rust/snapedit/src/panels.rs:85
 msgid "Salvar na biblioteca (Ctrl+S)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:76 rust/snapedit/src/panels.rs:259
+#: rust/snapedit/src/panels.rs:86 rust/snapedit/src/panels.rs:269
 msgid "Salvar como arquivo (Ctrl+Shift+S)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:77
+#: rust/snapedit/src/panels.rs:87
 msgid "Duplicar a imagem"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:78 rust/snapedit/src/props.rs:1823
+#: rust/snapedit/src/panels.rs:88 rust/snapedit/src/props.rs:1846
 msgid "Excluir objeto"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:78
+#: rust/snapedit/src/panels.rs:88
 msgid "Excluir o objeto selecionado (Del)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:79
+#: rust/snapedit/src/panels.rs:89
 msgid "Grab Text"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:79
+#: rust/snapedit/src/panels.rs:89
 msgid "Reconhecer o texto da imagem (Ctrl+Shift+T)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:80
+#: rust/snapedit/src/panels.rs:90
 msgid "Excluir imagem"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:80
+#: rust/snapedit/src/panels.rs:90
 msgid "Enviar a imagem para a Lixeira"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:81
+#: rust/snapedit/src/panels.rs:91
 msgid "Mesclar tudo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:81
+#: rust/snapedit/src/panels.rs:91
 msgid "Mesclar todos os objetos na imagem"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:82
+#: rust/snapedit/src/panels.rs:92
 msgid "Girar 90° no sentido horário (Ctrl+R)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:83 rust/snapedit/src/props.rs:1099
+#: rust/snapedit/src/panels.rs:93 rust/snapedit/src/props.rs:1118
 msgid "Corte automático"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:83
+#: rust/snapedit/src/panels.rs:93
 msgid "Cortar as bordas de cor uniforme"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:84 rust/snapedit/src/app/commands.rs:891
+#: rust/snapedit/src/panels.rs:94 rust/snapedit/src/app/commands.rs:891
 msgid "Alinhar à esquerda"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:84
+#: rust/snapedit/src/panels.rs:94
 msgid "Alinhar os objetos à esquerda"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:85 rust/snapedit/src/app/commands.rs:891
+#: rust/snapedit/src/panels.rs:95 rust/snapedit/src/app/commands.rs:891
 msgid "Alinhar ao centro"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:85
+#: rust/snapedit/src/panels.rs:95
 msgid "Alinhar os objetos ao centro"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:86 rust/snapedit/src/app/commands.rs:891
+#: rust/snapedit/src/panels.rs:96 rust/snapedit/src/app/commands.rs:891
 msgid "Alinhar à direita"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:86
+#: rust/snapedit/src/panels.rs:96
 msgid "Alinhar os objetos à direita"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:87 rust/snapedit/src/app/commands.rs:892
+#: rust/snapedit/src/panels.rs:97 rust/snapedit/src/app/commands.rs:892
 msgid "Alinhar em cima"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:87
+#: rust/snapedit/src/panels.rs:97
 msgid "Alinhar os objetos em cima"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:88 rust/snapedit/src/app/commands.rs:892
+#: rust/snapedit/src/panels.rs:98 rust/snapedit/src/app/commands.rs:892
 msgid "Alinhar no meio"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:88
+#: rust/snapedit/src/panels.rs:98
 msgid "Alinhar os objetos no meio"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:89 rust/snapedit/src/app/commands.rs:892
+#: rust/snapedit/src/panels.rs:99 rust/snapedit/src/app/commands.rs:892
 msgid "Alinhar embaixo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:89
+#: rust/snapedit/src/panels.rs:99
 msgid "Alinhar os objetos embaixo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:90 rust/snapedit/src/app/commands.rs:896
+#: rust/snapedit/src/panels.rs:100 rust/snapedit/src/app/commands.rs:896
 msgid "Distribuir na horizontal"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:90
+#: rust/snapedit/src/panels.rs:100
 msgid "Espaçar 3 ou mais objetos igualmente na horizontal"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:91 rust/snapedit/src/app/commands.rs:897
+#: rust/snapedit/src/panels.rs:101 rust/snapedit/src/app/commands.rs:897
 msgid "Distribuir na vertical"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:91
+#: rust/snapedit/src/panels.rs:101
 msgid "Espaçar 3 ou mais objetos igualmente na vertical"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:92 rust/snapedit/src/props.rs:1816
+#: rust/snapedit/src/panels.rs:102 rust/snapedit/src/props.rs:1839
 msgid "Bloquear"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:92
+#: rust/snapedit/src/panels.rs:102
 msgid "Bloquear o objeto selecionado (Ctrl+L)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:95
+#: rust/snapedit/src/panels.rs:105
 msgid "Réguas"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:95
+#: rust/snapedit/src/panels.rs:105
 msgid "Mostrar réguas, guias e coordenadas (Ctrl+Shift+R)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:243
+#: rust/snapedit/src/panels.rs:253
 msgid "Nova captura de imagem (pede ao AnyCapture)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:244
+#: rust/snapedit/src/panels.rs:254
 msgid "Nova gravação de vídeo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:258
+#: rust/snapedit/src/panels.rs:268
 msgid "Compartilhar"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:258
+#: rust/snapedit/src/panels.rs:268
 msgid "Compartilhar: arquivo, área de transferência, e-mail, impressora, programa"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:260 rust/snapedit/src/app/windows_aux.rs:515 rust/snapui/src/qr.rs:48
+#: rust/snapedit/src/panels.rs:270 rust/snapedit/src/app/windows_aux.rs:585 rust/snapui/src/qr.rs:48
 msgid "Copiar tudo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:260
+#: rust/snapedit/src/panels.rs:270
 msgid "Copiar a imagem inteira (Ctrl+Shift+C)"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379 rust/snapedit/src/props.rs:1103
+#: rust/snapedit/src/panels.rs:389 rust/snapedit/src/props.rs:1122
 msgid "Retângulo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Retângulo arredondado"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379 rust/snapedit/src/props.rs:1103
+#: rust/snapedit/src/panels.rs:389 rust/snapedit/src/props.rs:1122
 msgid "Elipse"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Triângulo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Losango"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Paralelogramo"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Hexágono"
 msgstr ""
 
-#: rust/snapedit/src/panels.rs:379
+#: rust/snapedit/src/panels.rs:389
 msgid "Estrela"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:452
+#: rust/snapedit/src/props.rs:457
 msgid "Abra uma imagem para editar."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:479
+#: rust/snapedit/src/props.rs:484
 msgid "Carimbos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:479
+#: rust/snapedit/src/props.rs:484
 msgid "Estilos rápidos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:482
+#: rust/snapedit/src/props.rs:487
 msgid "Adicionar o estilo atual aos estilos rápidos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:495
+#: rust/snapedit/src/props.rs:500
 msgid "Pesquisar carimbos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:517
+#: rust/snapedit/src/props.rs:521
 msgid "Organizar carimbos…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:522 rust/snapedit/src/props.rs:550
+#: rust/snapedit/src/props.rs:521 rust/snapedit/src/props.rs:567
 msgid "Importar…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:532
+#: rust/snapedit/src/props.rs:550
 #, c-format
 msgid "%d carimbo(s) importado(s) para Meus carimbos."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:546
+#: rust/snapedit/src/props.rs:563
 msgid "Tema:"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:549
+#: rust/snapedit/src/props.rs:566
 msgid "Novo tema…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:562
+#: rust/snapedit/src/props.rs:579
 msgid "Meu tema"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:567 rust/snapedit/src/props.rs:601
+#: rust/snapedit/src/props.rs:584 rust/snapedit/src/props.rs:618
 msgid "Tema do AnyCapture (*.snaptheme)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:567 rust/snapedit/src/app/commands.rs:91
+#: rust/snapedit/src/props.rs:584 rust/snapedit/src/app/commands.rs:91
 msgid "Todos os arquivos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:568
+#: rust/snapedit/src/props.rs:585
 msgid "Importar tema"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:585
+#: rust/snapedit/src/props.rs:602
 msgid "Editar uma cópia do tema…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:585
+#: rust/snapedit/src/props.rs:602
 msgid "Editar o tema…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:597 rust/snapedit/src/tray.rs:319
+#: rust/snapedit/src/props.rs:614 rust/snapedit/src/tray.rs:319
 msgid "Exportar…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:602
+#: rust/snapedit/src/props.rs:619
 msgid "Exportar tema"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:608
+#: rust/snapedit/src/props.rs:625
 msgid "Não foi possível exportar o tema."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:622
+#: rust/snapedit/src/props.rs:639
 #, c-format
 msgid "Excluir o tema \"%s\"?"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:651
+#: rust/snapedit/src/props.rs:668
 msgid "Clique na estrela de um estilo rápido para adicioná-lo aos favoritos."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:677
+#: rust/snapedit/src/props.rs:694
 msgid "Aplicar este estilo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:687
+#: rust/snapedit/src/props.rs:704
 msgid "Remover dos favoritos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:687
+#: rust/snapedit/src/props.rs:704
 msgid "Adicionar aos favoritos"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:692
+#: rust/snapedit/src/props.rs:709
 msgid "Excluir este estilo rápido"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:764
+#: rust/snapedit/src/props.rs:781
 msgid "Nenhum carimbo nesta categoria. Use “Importar…” para acrescentar imagens."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:766
+#: rust/snapedit/src/props.rs:783
 msgid "Nenhum carimbo encontrado."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:800
+#: rust/snapedit/src/props.rs:817
 msgid "Desafixar"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:800
+#: rust/snapedit/src/props.rs:817
 msgid "Fixar no topo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:807
+#: rust/snapedit/src/props.rs:824
 msgid "Carimbo desafixado."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:809
+#: rust/snapedit/src/props.rs:826
 msgid "Carimbo fixado: aparece primeiro na categoria e em “Fixados”."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:813
+#: rust/snapedit/src/props.rs:830
 msgid "Usar este carimbo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:858
+#: rust/snapedit/src/props.rs:875
 msgid "Propriedades da ferramenta"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:882
+#: rust/snapedit/src/props.rs:899
 #, c-format
 msgid "%d objetos selecionados. As mudanças de estilo valem para os do mesmo tipo do último clicado."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:885
+#: rust/snapedit/src/props.rs:902
 #, c-format
 msgid "Grupo com %zu objetos: arraste para mover, use as alças para redimensionar."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:900
+#: rust/snapedit/src/props.rs:917
 msgid "Tamanho inicial"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:901
+#: rust/snapedit/src/props.rs:918
 msgid "Tamanho final"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:902
+#: rust/snapedit/src/props.rs:919
 msgid "Curva de Bézier"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:903 rust/snapedit/src/props.rs:987
+#: rust/snapedit/src/props.rs:920 rust/snapedit/src/props.rs:1006
 msgid "Desenhado à mão"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:904
+#: rust/snapedit/src/props.rs:921
 msgid "Texto ao longo da linha"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:906
+#: rust/snapedit/src/props.rs:923
 msgid "Fonte do texto"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:907
+#: rust/snapedit/src/props.rs:924
 msgid "Tamanho do texto"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:909
+#: rust/snapedit/src/props.rs:926
 msgid "Depois de desenhar, digite o texto: ele acompanha a linha ou a curva; duplo clique edita."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:911
+#: rust/snapedit/src/props.rs:928
 msgid "Depois de desenhar a seta, digite para escrever um texto na ponta inicial; duplo clique edita."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:930
+#: rust/snapedit/src/props.rs:947
 msgid "Encaixar nas linhas de texto"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:931 rust/snapedit/src/props.rs:1074 rust/snapedit/src/props.rs:1079
+#: rust/snapedit/src/props.rs:948 rust/snapedit/src/props.rs:1093 rust/snapedit/src/props.rs:1098
 msgid "Somente o texto (palavras na área)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:935 rust/snapedit/src/props.rs:949 rust/snapedit/src/props.rs:980 rust/snapedit/src/props.rs:1001 …
+#: rust/snapedit/src/props.rs:952 rust/snapedit/src/props.rs:966 rust/snapedit/src/props.rs:999 rust/snapedit/src/props.rs:1020 …
 msgid "Preenchimento"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:936 rust/snapedit/src/props.rs:950 rust/snapedit/src/props.rs:981 rust/snapedit/src/props.rs:1037 …
+#: rust/snapedit/src/props.rs:953 rust/snapedit/src/props.rs:967 rust/snapedit/src/props.rs:1000 rust/snapedit/src/props.rs:1056 …
 msgid "Contorno"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:939 rust/snapedit/src/props.rs:955
+#: rust/snapedit/src/props.rs:956 rust/snapedit/src/props.rs:974
 msgid "Fonte"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:940 rust/snapedit/src/props.rs:958
+#: rust/snapedit/src/props.rs:957 rust/snapedit/src/props.rs:977
 msgid "Tamanho da fonte"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:941 rust/snapedit/src/props.rs:959 rust/snapedit/src/props.rs:985 rust/snapedit/src/props.rs:1054
+#: rust/snapedit/src/props.rs:958 rust/snapedit/src/props.rs:978 rust/snapedit/src/props.rs:1004 rust/snapedit/src/props.rs:1073
 msgid "Espessura"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:942 rust/snapedit/src/props.rs:975
+#: rust/snapedit/src/props.rs:959 rust/snapedit/src/props.rs:994
 msgid "Texto vertical"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:943
+#: rust/snapedit/src/props.rs:960
 msgid "Letra à mão"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:962
+#: rust/snapedit/src/props.rs:981
 msgid "Estilo da seta"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:967
+#: rust/snapedit/src/props.rs:986
 msgid "Cor da seta"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:971
+#: rust/snapedit/src/props.rs:990
 msgid "Tamanho da seta"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:972
+#: rust/snapedit/src/props.rs:991
 msgid "Desfocar o fundo (vidro fosco)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:974
+#: rust/snapedit/src/props.rs:993
 msgid "Opacidade do preenchimento"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:999
+#: rust/snapedit/src/props.rs:1018
 msgid "Conta-gotas: clique na imagem para pegar a cor de preenchimento."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1005
+#: rust/snapedit/src/props.rs:1024
 msgid "Mesma cor em toda a imagem"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1016 rust/snapedit/src/props.rs:1062 rust/snapedit/src/props.rs:1889
+#: rust/snapedit/src/props.rs:1035 rust/snapedit/src/props.rs:1081 rust/snapedit/src/props.rs:1912
 msgid "Tipo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1017
+#: rust/snapedit/src/props.rs:1036
 msgid "I, II, III…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1017
+#: rust/snapedit/src/props.rs:1036
 msgid "i, ii, iii…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1026
+#: rust/snapedit/src/props.rs:1045
 msgid "Reiniciar a sequência"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1032
+#: rust/snapedit/src/props.rs:1051
 msgid "A sequência de passos recomeça em 1."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1040
+#: rust/snapedit/src/props.rs:1059
 msgid "Espessura do contorno"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1045
+#: rust/snapedit/src/props.rs:1064
 msgid "Suavizar as bordas"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1053
+#: rust/snapedit/src/props.rs:1072
 msgid "Ampliação (%)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1055
+#: rust/snapedit/src/props.rs:1074
 msgid "Lente separada da área ampliada"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1056
+#: rust/snapedit/src/props.rs:1075
 msgid "Lupa realista (aro e reflexo)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1057
+#: rust/snapedit/src/props.rs:1076
 msgid "Com cabo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1084
+#: rust/snapedit/src/props.rs:1103
 msgid "Smart Move"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1090
+#: rust/snapedit/src/props.rs:1109
 msgid "Arraste uma área da imagem e depois arraste-a para outro lugar; o fundo é preenchido."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1092
+#: rust/snapedit/src/props.rs:1111
 msgid "Clique num objeto para selecionar. Ctrl+clique ou arraste um retângulo para selecionar vários."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1097 rust/snapedit/src/props.rs:131
+#: rust/snapedit/src/props.rs:1116 rust/snapedit/src/props.rs:131
 msgid "Arraste a área a manter; Enter ou duplo clique aplica."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1098
+#: rust/snapedit/src/props.rs:1117
 msgid "Aplicar recorte"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1102
+#: rust/snapedit/src/props.rs:1121
 msgid "Modo"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1103
+#: rust/snapedit/src/props.rs:1122
 msgid "Laço (mão livre)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1105
+#: rust/snapedit/src/props.rs:1124
 msgid "Seleção global (mesma cor)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1106
+#: rust/snapedit/src/props.rs:1125
 msgid "Ao mover, preencher"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1107
+#: rust/snapedit/src/props.rs:1126
 msgid "Transparência"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1107
+#: rust/snapedit/src/props.rs:1126
 msgid "Cor do canvas (branco)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1107
+#: rust/snapedit/src/props.rs:1126
 msgid "Preenchimento inteligente"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1108
+#: rust/snapedit/src/props.rs:1127
 msgid "Cortar para a seleção"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1109
+#: rust/snapedit/src/props.rs:1128
 msgid "Copiar seleção"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1110
+#: rust/snapedit/src/props.rs:1129
 msgid "Excluir seleção"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1111
+#: rust/snapedit/src/props.rs:1130
 msgid "Levantar a seleção (peça solta)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1115 rust/snapedit/src/app/commands.rs:171
+#: rust/snapedit/src/props.rs:1134 rust/snapedit/src/app/commands.rs:171
 msgid "Selecione uma área com a ferramenta Seleção para levantá-la."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1117 rust/snapedit/src/app/commands.rs:173
+#: rust/snapedit/src/props.rs:1136 rust/snapedit/src/app/commands.rs:173
 msgid "Peça solta: ajuste o resto da imagem (cortar, recortar faixa…), posicione a peça e tecle Enter para soltá-la."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1125
+#: rust/snapedit/src/props.rs:1144
 msgid "Direção"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1125
+#: rust/snapedit/src/props.rs:1144
 msgid "Horizontal (remove linhas)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1125
+#: rust/snapedit/src/props.rs:1144
 msgid "Vertical (remove colunas)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1126
+#: rust/snapedit/src/props.rs:1145
 msgid "Arraste sobre a faixa a remover; as partes da imagem são unidas."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1130
+#: rust/snapedit/src/props.rs:1149
 msgid "Clique na imagem para pegar a cor; ela vai para as ferramentas de desenho."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1145
+#: rust/snapedit/src/props.rs:1164
 msgid "Soltar a peça na imagem"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1148 rust/snapedit/src/app/commands.rs:178
+#: rust/snapedit/src/props.rs:1167 rust/snapedit/src/app/commands.rs:178
 msgid "Peça solta na imagem."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1210
+#: rust/snapedit/src/props.rs:1229
 msgid "Variar o traço"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1237
+#: rust/snapedit/src/props.rs:1257
 msgid "Avançado"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1278
+#: rust/snapedit/src/props.rs:1301
 msgid "Margem interna"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1279
+#: rust/snapedit/src/props.rs:1302
 msgid "Espaçamento entre linhas (%)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1281
+#: rust/snapedit/src/props.rs:1304
 msgid "Sombreado (degradê)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1383
+#: rust/snapedit/src/props.rs:1406
 msgid "Cores do tema"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1384
+#: rust/snapedit/src/props.rs:1407
 msgid "Cores padrão"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1387
+#: rust/snapedit/src/props.rs:1410
 msgid "Recentes"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1391
+#: rust/snapedit/src/props.rs:1414
 msgid "Gradientes"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1413
+#: rust/snapedit/src/props.rs:1436
 msgid "Sem cor"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1416
+#: rust/snapedit/src/props.rs:1439
 msgid "Mais cores…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1436
+#: rust/snapedit/src/props.rs:1459
 msgid "Editar gradiente…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1489
+#: rust/snapedit/src/props.rs:1512
 msgid "Sombra ▾"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1491
+#: rust/snapedit/src/props.rs:1514
 msgid "Mostrar sombra"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1495
+#: rust/snapedit/src/props.rs:1518
 msgid "Cor da sombra…"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1526
+#: rust/snapedit/src/props.rs:1549
 msgid "Distância"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1632
+#: rust/snapedit/src/props.rs:1655
 msgid "Polígono: clique nos cantos; clique no primeiro ponto ou dê um duplo clique para fechar."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1634
+#: rust/snapedit/src/props.rs:1657
 msgid "Mão livre: arraste contornando a área."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1647 rust/snapedit/src/props.rs:1707
+#: rust/snapedit/src/props.rs:1670 rust/snapedit/src/props.rs:1730
 msgid "Tracejado"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1674
+#: rust/snapedit/src/props.rs:1697
 msgid "Ponta inicial"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1674
+#: rust/snapedit/src/props.rs:1697
 msgid "Ponta final"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1745
+#: rust/snapedit/src/props.rs:1768
 msgid "Área de corte (px)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1745
+#: rust/snapedit/src/props.rs:1768
 msgid "Seleção (px)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1745
+#: rust/snapedit/src/props.rs:1768
 msgid "Posição e tamanho (px)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1770 rust/snapedit/src/app/commands.rs:664
+#: rust/snapedit/src/props.rs:1793 rust/snapedit/src/app/commands.rs:664
 msgid "Manter proporção"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1808
+#: rust/snapedit/src/props.rs:1831
 msgid "Agrupar"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1811
+#: rust/snapedit/src/props.rs:1834
 msgid "Desagrupar"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1816
+#: rust/snapedit/src/props.rs:1839
 msgid "Desbloquear"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1889
+#: rust/snapedit/src/props.rs:1912
 msgid "Linear"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1889
+#: rust/snapedit/src/props.rs:1912
 msgid "Radial (do centro)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1890
+#: rust/snapedit/src/props.rs:1913
 msgid "Ângulo (graus)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1891
+#: rust/snapedit/src/props.rs:1914
 msgid "Cor inicial"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1892
+#: rust/snapedit/src/props.rs:1915
 msgid "Cor final"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1893
+#: rust/snapedit/src/props.rs:1916
 msgid "Cor intermediária"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1895 rust/snapedit/src/props.rs:1898
+#: rust/snapedit/src/props.rs:1918 rust/snapedit/src/props.rs:1921
 msgid "Posição (%)"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1896
+#: rust/snapedit/src/props.rs:1919
 msgid "Segunda cor intermediária"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1899
+#: rust/snapedit/src/props.rs:1922
 msgid "O ângulo vale para o gradiente linear: 0° da esquerda para a direita, 90° de cima para baixo."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1901
+#: rust/snapedit/src/props.rs:1924
 msgid "Gradiente"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1922 rust/snapedit/src/app/commands.rs:244 rust/snapedit/src/app/commands.rs:587 rust/snapedit/src/app/commands.rs:962
+#: rust/snapedit/src/props.rs:1945 rust/snapedit/src/app/commands.rs:244 rust/snapedit/src/app/commands.rs:587 rust/snapedit/src/app/commands.rs:962
 msgid "Nome"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1924
+#: rust/snapedit/src/props.rs:1947
 #, c-format
 msgid "Cor %d"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1926
+#: rust/snapedit/src/props.rs:1949
 msgid "Os estilos rápidos de todas as ferramentas são gerados com estas cores."
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1927
+#: rust/snapedit/src/props.rs:1950
 msgid "Novo tema"
 msgstr ""
 
-#: rust/snapedit/src/props.rs:1927
+#: rust/snapedit/src/props.rs:1950
 msgid "Editar tema"
 msgstr ""
 
@@ -5760,11 +5821,11 @@ msgstr ""
 msgid "local pino"
 msgstr ""
 
-#: rust/snapedit/src/stamp_data.rs:17 rust/snapedit/src/app/windows_aux.rs:354
+#: rust/snapedit/src/stamp_data.rs:17 rust/snapedit/src/app/windows_aux.rs:375
 msgid "Antes"
 msgstr ""
 
-#: rust/snapedit/src/stamp_data.rs:18 rust/snapedit/src/app/windows_aux.rs:355
+#: rust/snapedit/src/stamp_data.rs:18 rust/snapedit/src/app/windows_aux.rs:376
 msgid "Depois"
 msgstr ""
 
@@ -5858,10 +5919,6 @@ msgstr ""
 
 #: rust/snapedit/src/stamps.rs:196
 msgid "Fixados"
-msgstr ""
-
-#: rust/snapedit/src/stamps.rs:216 rust/snapedit/src/app/extras.rs:56 rust/snapedit/src/app/extras.rs:875
-msgid "Imagens"
 msgstr ""
 
 #: rust/snapedit/src/stamps.rs:217
@@ -5992,7 +6049,7 @@ msgstr ""
 msgid "Imagens e capturas"
 msgstr ""
 
-#: rust/snapedit/src/app/commands.rs:138 rust/snapedit/src/app/commands.rs:1052 rust/snapedit/src/app/extras.rs:1011 rust/snapedit/src/app/windows_aux.rs:528
+#: rust/snapedit/src/app/commands.rs:138 rust/snapedit/src/app/commands.rs:1052 rust/snapedit/src/app/extras.rs:1011 rust/snapedit/src/app/windows_aux.rs:598
 msgid "Copiado."
 msgstr ""
 
@@ -6135,7 +6192,7 @@ msgstr ""
 msgid "Ângulo (graus, horário)"
 msgstr ""
 
-#: rust/snapedit/src/app/commands.rs:635 rust/snapedit/src/app/docs.rs:358 rust/snapedit/src/app/extras.rs:539
+#: rust/snapedit/src/app/commands.rs:635 rust/snapedit/src/app/docs.rs:362 rust/snapedit/src/app/extras.rs:539
 msgid "Cor de fundo"
 msgstr ""
 
@@ -6265,104 +6322,75 @@ msgstr ""
 msgid "Salvo na biblioteca: "
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:272
-msgid "Qualidade JPEG (1–100)"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:279
-msgid "Sem perdas (ideal para capturas de tela)"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:280
-msgid "Qualidade com perdas (1–100)"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:292
-msgid "Qualidade AVIF (1–100)"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:325
+#: rust/snapedit/src/app/docs.rs:329 rust/snapedit/src/app/video.rs:495
 msgid "Salvo em "
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:349
+#: rust/snapedit/src/app/docs.rs:353
 msgid "Imagem nova criada a partir da área de transferência."
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:366
+#: rust/snapedit/src/app/docs.rs:370
 msgid "Imagem nova"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:410
+#: rust/snapedit/src/app/docs.rs:414
 msgid "Enviar para a Lixeira?\n"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:412
+#: rust/snapedit/src/app/docs.rs:416
 #, c-format
 msgid "Enviar %zu itens da biblioteca para a Lixeira?"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:434
+#: rust/snapedit/src/app/docs.rs:438
 msgid "Item enviado para a Lixeira."
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:436
+#: rust/snapedit/src/app/docs.rs:440
 #, c-format
 msgid "%zu itens enviados para a Lixeira."
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:476
-msgid "Formato das imagens"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:477
-msgid "Exportar como ZIP (todos juntos em um arquivo)"
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:478
-msgid "Vídeos são copiados em MP4."
-msgstr ""
-
-#: rust/snapedit/src/app/docs.rs:480
-#, c-format
-msgid "Exportar %zu item(ns)"
 msgstr ""
 
 #: rust/snapedit/src/app/docs.rs:483
 msgid "Exportar para a pasta"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:526
+#: rust/snapedit/src/app/docs.rs:510 rust/snapedit/src/app/video.rs:526
+msgid "Criando GIF…"
+msgstr ""
+
+#: rust/snapedit/src/app/docs.rs:540
 msgid "Capturas"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:553
+#: rust/snapedit/src/app/docs.rs:565
 #, c-format
 msgid "%d item(ns) exportado(s) para %s"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:554
+#: rust/snapedit/src/app/docs.rs:566
 #, c-format
 msgid " — %d falha(s)"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:573
+#: rust/snapedit/src/app/docs.rs:585
 msgid "Abrir em programa externo"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:594
+#: rust/snapedit/src/app/docs.rs:606
 msgid "Captura: "
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:608
+#: rust/snapedit/src/app/docs.rs:620
 msgid "Reconhecendo o texto…"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:613
+#: rust/snapedit/src/app/docs.rs:625
 msgid "(nenhum texto reconhecido)"
 msgstr ""
 
-#: rust/snapedit/src/app/docs.rs:614
+#: rust/snapedit/src/app/docs.rs:626
 msgid "Grab Text — texto reconhecido"
 msgstr ""
 
@@ -6603,7 +6631,7 @@ msgid ""
 "Configurar agora?"
 msgstr ""
 
-#: rust/snapedit/src/app/extras.rs:835 rust/snapedit/src/app/windows_aux.rs:230 rust/snapedit/src/app/windows_aux.rs:256 rust/snapedit/src/app/windows_aux.rs:434
+#: rust/snapedit/src/app/extras.rs:835 rust/snapedit/src/app/windows_aux.rs:251 rust/snapedit/src/app/windows_aux.rs:277 rust/snapedit/src/app/windows_aux.rs:455
 msgid "Assistente de IA"
 msgstr ""
 
@@ -6649,6 +6677,10 @@ msgstr ""
 
 #: rust/snapedit/src/app/extras.rs:1062
 msgid "Lote"
+msgstr ""
+
+#: rust/snapedit/src/app/extras.rs:1086 rust/snapui/src/form.rs:180
+msgid "(nenhum)"
 msgstr ""
 
 #: rust/snapedit/src/app/extras.rs:1088
@@ -6754,7 +6786,7 @@ msgstr ""
 msgid "Branco simples"
 msgstr ""
 
-#: rust/snapedit/src/app/extras.rs:528 rust/snapedit/src/app/windows_aux.rs:706
+#: rust/snapedit/src/app/extras.rs:528 rust/snapedit/src/app/windows_aux.rs:776
 msgid "Lado a lado"
 msgstr ""
 
@@ -6854,7 +6886,7 @@ msgstr ""
 msgid "Excluir o efeito rápido \"%s\"?"
 msgstr ""
 
-#: rust/snapedit/src/app/mod.rs:903
+#: rust/snapedit/src/app/mod.rs:905
 msgid ""
 "AnyCaptureEditor.exe [opções] [arquivo…]\n"
 "\n"
@@ -6863,11 +6895,11 @@ msgid ""
 "/restartwait        espera a instância anterior fechar"
 msgstr ""
 
-#: rust/snapedit/src/app/mod.rs:457
+#: rust/snapedit/src/app/mod.rs:457 rust/snapedit/tests/layers_panel.rs:44
 msgid "Propriedades"
 msgstr ""
 
-#: rust/snapedit/src/app/mod.rs:457 rust/snapedit/src/app/windows_aux.rs:586
+#: rust/snapedit/src/app/mod.rs:457 rust/snapedit/src/app/windows_aux.rs:656 rust/snapedit/tests/layers_panel.rs:44
 msgid "Efeitos"
 msgstr ""
 
@@ -6912,68 +6944,48 @@ msgstr ""
 msgid "Salvar vídeo"
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:415
-msgid "Escolha um arquivo diferente do original."
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:418
-msgid "Salvando vídeo…"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:427
-msgid "Não foi possível salvar o vídeo.\n"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:434
+#: rust/snapedit/src/app/video.rs:419
 msgid "Vídeo salvo: "
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:451
-msgid "Intervalo: a seleção marcada."
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:453
-msgid "Intervalo: o vídeo inteiro (marque início/fim para limitar)."
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:457
-msgid "256 cores"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:457
-msgid "16 cores (arquivo menor)"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:458
-msgid "Pontilhado (dithering)"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:459
-msgid "Quadros delta (só o que mudou)"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:461
-msgid "Criar GIF animado"
-msgstr ""
-
-#: rust/snapedit/src/app/video.rs:464
+#: rust/snapedit/src/app/video.rs:435
 msgid "Salvar GIF"
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:464 rust/snapedit/src/app/windows_aux.rs:767
+#: rust/snapedit/src/app/video.rs:435 rust/snapedit/src/app/video.rs:470 rust/snapedit/src/app/windows_aux.rs:837
 msgid "GIF animado (*.gif)|*.gif|"
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:466
-msgid "Criando GIF…"
+#: rust/snapedit/src/app/video.rs:444
+msgid "GIF salvo: "
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:480
+#: rust/snapedit/src/app/video.rs:478 rust/snapedit/src/app/video.rs:543
+msgid "Escolha um arquivo diferente do original."
+msgstr ""
+
+#: rust/snapedit/src/app/video.rs:508
+msgid "Intervalo: a seleção marcada."
+msgstr ""
+
+#: rust/snapedit/src/app/video.rs:510
+msgid "Intervalo: o vídeo inteiro (marque início/fim para limitar)."
+msgstr ""
+
+#: rust/snapedit/src/app/video.rs:518
+msgid "Criar GIF animado"
+msgstr ""
+
+#: rust/snapedit/src/app/video.rs:535
 msgid "Não foi possível criar o GIF.\n"
 msgstr ""
 
-#: rust/snapedit/src/app/video.rs:487
-msgid "GIF salvo: "
+#: rust/snapedit/src/app/video.rs:548 rust/snapedit/src/app/video.rs:562
+msgid "Não foi possível salvar o vídeo.\n"
+msgstr ""
+
+#: rust/snapedit/src/app/video.rs:553
+msgid "Salvando vídeo…"
 msgstr ""
 
 #: rust/snapedit/src/app/video.rs:203
@@ -7020,263 +7032,263 @@ msgstr ""
 msgid "Abrir no player"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:137
+#: rust/snapedit/src/app/windows_aux.rs:158
 msgid "Compatível com OpenAI"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:138
+#: rust/snapedit/src/app/windows_aux.rs:159
 msgid "Modelo local (Ollama)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:210
+#: rust/snapedit/src/app/windows_aux.rs:231
 #, c-format
 msgid "A imagem e a pergunta serão enviadas para %s (%s). Nada é enviado até você perguntar."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:218
+#: rust/snapedit/src/app/windows_aux.rs:239
 msgid "(guardada — deixe assim para manter)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:221
+#: rust/snapedit/src/app/windows_aux.rs:242
 msgid "Ativar o assistente de IA"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:222
+#: rust/snapedit/src/app/windows_aux.rs:243
 msgid "Ao perguntar, a imagem é enviada ao provedor escolhido. Use a sua própria chave (cobrança na sua conta)."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:223
+#: rust/snapedit/src/app/windows_aux.rs:244
 msgid "Provedor"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:224
+#: rust/snapedit/src/app/windows_aux.rs:245
 msgid "Modelo"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:225
+#: rust/snapedit/src/app/windows_aux.rs:246
 msgid "Endereço da API"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:226
+#: rust/snapedit/src/app/windows_aux.rs:247
 msgid "Chave da API"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:227
+#: rust/snapedit/src/app/windows_aux.rs:248
 msgid "A chave fica no Gerenciador de Credenciais do Windows, nunca em arquivos. Modelo local: Ollama em http://localhost:11434/v1 (sem chave)."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:246
+#: rust/snapedit/src/app/windows_aux.rs:267
 msgid "Informe o endereço da API."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:248
+#: rust/snapedit/src/app/windows_aux.rs:269
 msgid "Informe o modelo."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:380
+#: rust/snapedit/src/app/windows_aux.rs:401
 msgid "Atalhos do AnyCapture Editor"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:391 rust/snapedit/src/app/windows_aux.rs:540
+#: rust/snapedit/src/app/windows_aux.rs:412 rust/snapedit/src/app/windows_aux.rs:610
 msgid "Ampliar parte da imagem"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:406
+#: rust/snapedit/src/app/windows_aux.rs:427
 msgid "Personalizar a barra de ferramentas"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:415
+#: rust/snapedit/src/app/windows_aux.rs:436
 msgid "Verificador de contraste (WCAG)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:424
+#: rust/snapedit/src/app/windows_aux.rs:445
 msgid "Comparar imagens"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:542
+#: rust/snapedit/src/app/windows_aux.rs:612
 msgid "Amplie partes da imagem para destacar os detalhes importantes. Arraste para criar a lupa; com a lente separada, a alça amarela escolhe a área ampliada."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:545
+#: rust/snapedit/src/app/windows_aux.rs:615
 msgid "Entendi!"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:559
+#: rust/snapedit/src/app/windows_aux.rs:629
 msgid "Personalização cancelada."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:571
+#: rust/snapedit/src/app/windows_aux.rs:641
 msgid "Barra de ferramentas personalizada."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:571
+#: rust/snapedit/src/app/windows_aux.rs:641
 msgid "Barra de ferramentas automática."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:578
+#: rust/snapedit/src/app/windows_aux.rs:648
 msgid "— espaço —"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:583
+#: rust/snapedit/src/app/windows_aux.rs:653
 msgid "Ferramentas de desenho"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:584
+#: rust/snapedit/src/app/windows_aux.rs:654
 msgid "Itens de menu"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:585
+#: rust/snapedit/src/app/windows_aux.rs:655
 msgid "Destinos de compartilhamento"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:587
+#: rust/snapedit/src/app/windows_aux.rs:657
 msgid "Diversos"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:595
+#: rust/snapedit/src/app/windows_aux.rs:665
 msgid "Ferramentas na barra automática:"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:599
+#: rust/snapedit/src/app/windows_aux.rs:669
 msgid "Restaurar o padrão"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:614
+#: rust/snapedit/src/app/windows_aux.rs:684
 msgid "Na barra"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:627
+#: rust/snapedit/src/app/windows_aux.rs:697
 msgid "Remover da barra"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:630
+#: rust/snapedit/src/app/windows_aux.rs:700
 msgid "Mover para baixo"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:633
+#: rust/snapedit/src/app/windows_aux.rs:703
 msgid "Mover para cima"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:651
+#: rust/snapedit/src/app/windows_aux.rs:721
 msgid "Clique num item para acrescentá-lo ao fim da barra."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:662
+#: rust/snapedit/src/app/windows_aux.rs:732
 msgid "Já está na barra"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:706
+#: rust/snapedit/src/app/windows_aux.rs:776
 msgid "Sobreposição"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:706
+#: rust/snapedit/src/app/windows_aux.rs:776
 msgid "Deslizar (antes | depois)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:706
+#: rust/snapedit/src/app/windows_aux.rs:776
 msgid "Diferença"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:713
+#: rust/snapedit/src/app/windows_aux.rs:783
 msgid "Transparência de B"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:713
+#: rust/snapedit/src/app/windows_aux.rs:783
 msgid "Divisória"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:719
+#: rust/snapedit/src/app/windows_aux.rs:789
 msgid "Exportar imagem…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:720
+#: rust/snapedit/src/app/windows_aux.rs:790
 msgid "Exportar GIF…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:721
+#: rust/snapedit/src/app/windows_aux.rs:791
 msgid "A ⇄ B"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:731
+#: rust/snapedit/src/app/windows_aux.rs:801
 #, c-format
 msgid "A: %s (%d × %d)   B: %s (%d × %d)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:736
+#: rust/snapedit/src/app/windows_aux.rs:806
 #, c-format
 msgid "   •   %d pixels diferentes (%.2f%%)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:767 rust/snapedit/src/app/windows_aux.rs:769
+#: rust/snapedit/src/app/windows_aux.rs:837 rust/snapedit/src/app/windows_aux.rs:839
 msgid "Antes-depois"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:775
+#: rust/snapedit/src/app/windows_aux.rs:845
 msgid "Exportado."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:776
+#: rust/snapedit/src/app/windows_aux.rs:846
 msgid "Não foi possível salvar o arquivo."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:798
+#: rust/snapedit/src/app/windows_aux.rs:868
 msgid "Texto (primeiro plano)"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:810
+#: rust/snapedit/src/app/windows_aux.rs:880
 msgid "Escolher cor…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:813
+#: rust/snapedit/src/app/windows_aux.rs:883
 msgid "Copiar HEX"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:824
+#: rust/snapedit/src/app/windows_aux.rs:894
 msgid "Texto grande Aa"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:825
+#: rust/snapedit/src/app/windows_aux.rs:895
 msgid "Texto normal — o rato roeu a roupa do rei"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:831
+#: rust/snapedit/src/app/windows_aux.rs:901
 msgid "Inverter as cores"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:868
+#: rust/snapedit/src/app/windows_aux.rs:938
 msgid "Configure a chave do provedor primeiro."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:873
+#: rust/snapedit/src/app/windows_aux.rs:943
 msgid "Perguntando…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:881
+#: rust/snapedit/src/app/windows_aux.rs:951
 #, c-format
 msgid "Resposta de %s (%s)."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:898
+#: rust/snapedit/src/app/windows_aux.rs:968
 msgid "Resposta copiada."
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:900
+#: rust/snapedit/src/app/windows_aux.rs:970
 msgid "Adicionar como texto"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:901
+#: rust/snapedit/src/app/windows_aux.rs:971
 msgid "Configurações…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:920
+#: rust/snapedit/src/app/windows_aux.rs:990
 msgid "Faça uma pergunta sobre a imagem…"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:922
+#: rust/snapedit/src/app/windows_aux.rs:992
 msgid "Perguntar"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:119
+#: rust/snapedit/src/app/windows_aux.rs:140
 msgid ""
 "Ferramentas (com a área de pintura em foco):\n"
 "  V Mover   A Seta   L Linha   R Forma   P Caneta   H Marcador\n"
@@ -7294,19 +7306,19 @@ msgid ""
 "Vídeo:   Espaço reproduz/pausa • ←/→ quadro • I/O marcam início/fim\n"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:277
+#: rust/snapedit/src/app/windows_aux.rs:298
 msgid "Explicar"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:278
+#: rust/snapedit/src/app/windows_aux.rs:299
 msgid "Descrever"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:279
+#: rust/snapedit/src/app/windows_aux.rs:300
 msgid "Extrair os passos"
 msgstr ""
 
-#: rust/snapedit/src/app/windows_aux.rs:280
+#: rust/snapedit/src/app/windows_aux.rs:301
 msgid "Extrair o texto"
 msgstr ""
 

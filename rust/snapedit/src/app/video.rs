@@ -411,22 +411,7 @@ impl Editor {
             move |o| {
                 let init = strip_ext(&src) + "_editado.mp4";
                 let (out, _) = native::save_file(o, &tr("Salvar vídeo"), &init, &tr("Vídeo MP4 (*.mp4)|*.mp4|"), "mp4", 1)?;
-                if out.eq_ignore_ascii_case(&src) {
-                    native::message(o, &tr("Escolha um arquivo diferente do original."), "AnyCapture", MB_ICONWARNING);
-                    return None;
-                }
-                let progress = native::Progress::open(o, &tr("Salvando vídeo…"));
-                let r = snapcore::video::transcode_with_cuts(&src, &out, &cuts, &mut |pct| {
-                    progress.as_ref().is_none_or(|p| {
-                        p.set("", pct.clamp(0, 100) as usize, 100);
-                        !p.canceled()
-                    })
-                });
-                drop(progress);
-                if let Err(e) = &r {
-                    native::message(o, &(tr("Não foi possível salvar o vídeo.\n") + e), "AnyCapture", MB_ICONWARNING);
-                }
-                r.ok().map(|_| out)
+                write_mp4(o, &src, &out, &cuts).then_some(out)
             },
             |e, _, r| {
                 if let Some(out) = r {
@@ -446,41 +431,13 @@ impl Editor {
         let (src, width) = (v.path.clone(), r.width);
         self.modal(
             move |o| {
-                let mut f = vec![
-                    Field::Label(if marked {
-                        tr("Intervalo: a seleção marcada.")
-                    } else {
-                        tr("Intervalo: o vídeo inteiro (marque início/fim para limitar).")
-                    }),
-                    Field::Int { label: tr("Quadros por segundo"), value: 10, min: 1, max: 30 },
-                    Field::Int { label: tr("Largura (px)"), value: width.min(640), min: 32, max: width },
-                    Field::Combo { label: tr("Cores"), items: vec![tr("256 cores"), tr("16 cores (arquivo menor)")], value: 0 },
-                    Field::Check { label: tr("Pontilhado (dithering)"), value: true },
-                    Field::Check { label: tr("Quadros delta (só o que mudou)"), value: true },
-                ];
-                if !form::run(o, &tr("Criar GIF animado"), &mut f) {
+                let g = gif_options(o, marked, width)?;
+                let (out, _) = native::save_file(o, &tr("Salvar GIF"), &(strip_ext(&src) + ".gif"), &tr("GIF animado (*.gif)|*.gif|"), "gif", 1)?;
+                if !write_gif(o, &src, &out, a, b, g) {
                     return None;
                 }
-                let (out, _) = native::save_file(o, &tr("Salvar GIF"), &(strip_ext(&src) + ".gif"), &tr("GIF animado (*.gif)|*.gif|"), "gif", 1)?;
-                let bpp = if f[3].int() == 1 { 4 } else { 8 };
-                let progress = native::Progress::open(o, &tr("Criando GIF…"));
-                let r = snapcore::video::create_gif_from_video(&src, &out, a, b, f[1].int(), f[2].int(), bpp, f[4].on(), f[5].on(), &mut |pct| {
-                    progress.as_ref().is_none_or(|p| {
-                        p.set("", pct.clamp(0, 100) as usize, 100);
-                        !p.canceled()
-                    })
-                });
-                drop(progress);
-                match r {
-                    Ok(()) => {
-                        let _ = std::process::Command::new("explorer.exe").arg(format!("/select,{out}")).spawn();
-                        Some(out)
-                    }
-                    Err(e) => {
-                        native::message(o, &(tr("Não foi possível criar o GIF.\n") + &e), "AnyCapture", MB_ICONWARNING);
-                        None
-                    }
-                }
+                let _ = std::process::Command::new("explorer.exe").arg(format!("/select,{out}")).spawn();
+                Some(out)
             },
             |e, _, r| {
                 if let Some(out) = r {
@@ -489,4 +446,120 @@ impl Editor {
             },
         );
     }
+
+    /// File › Save as with a video open: an MP4 without the cuts made here, or an animated GIF of the marked part (the
+    /// whole video when nothing is marked), as the player's own buttons save them.
+    pub fn video_save_as(&mut self) {
+        let v = &mut self.video;
+        v.stop_play();
+        let Some(r) = &v.reader else { return };
+        let marked = v.sel_a >= 0 || v.sel_b >= 0;
+        let (a, b) = v.selection();
+        let (src, cuts, width) = (v.path.clone(), v.cuts.clone(), r.width);
+        // the folder of the last Save as, while it still exists; else the video's own
+        let last = super::reg_str("SaveAsFolder", "");
+        let initial = if !last.is_empty() && std::path::Path::new(&last).is_dir() {
+            let stem = std::path::Path::new(&src).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            format!("{}\\{stem}", last.trim_end_matches('\\'))
+        } else {
+            strip_ext(&src)
+        };
+        let fi0 = super::reg_dw("SaveAsVideoFilter", 1);
+        self.modal(
+            move |o| {
+                let filter = tr("Vídeo MP4 (*.mp4)|*.mp4|") + &tr("GIF animado (*.gif)|*.gif|");
+                let def = if fi0 == 2 { "gif" } else { "mp4" };
+                let (mut out, fi) = native::save_file(o, &tr("Salvar como"), &initial, &filter, def, fi0)?;
+                let ext = snapedit_app::doc::ext_of(&out);
+                if ext != ".mp4" && ext != ".gif" {
+                    out += if fi == 2 { ".gif" } else { ".mp4" };
+                }
+                if out.eq_ignore_ascii_case(&src) {
+                    native::message(o, &tr("Escolha um arquivo diferente do original."), "AnyCapture", MB_ICONWARNING);
+                    return None;
+                }
+                let done = if snapedit_app::doc::ext_of(&out) == ".gif" {
+                    let g = gif_options(o, marked, width)?;
+                    write_gif(o, &src, &out, a, b, g)
+                } else {
+                    write_mp4(o, &src, &out, &cuts)
+                };
+                done.then_some((out, fi))
+            },
+            |e, _, r| {
+                let Some((out, fi)) = r else { return };
+                super::set_reg_dw("SaveAsVideoFilter", fi);
+                if let Some(dir) = std::path::Path::new(&out).parent().filter(|d| !d.as_os_str().is_empty()) {
+                    super::set_reg_str("SaveAsFolder", &dir.to_string_lossy());
+                }
+                e.status = tr("Salvo em ") + &out;
+            },
+        );
+    }
+}
+
+/// The animated GIF's settings: frames per second, width, bits per pixel, dithering, delta frames.
+type GifOptions = (i32, i32, i32, bool, bool);
+
+/// The GIF's settings, asked (the marked part or the whole video).
+fn gif_options(o: isize, marked: bool, width: i32) -> Option<GifOptions> {
+    let mut f = vec![
+        Field::Label(if marked {
+            tr("Intervalo: a seleção marcada.")
+        } else {
+            tr("Intervalo: o vídeo inteiro (marque início/fim para limitar).")
+        }),
+        Field::Int { label: tr("Quadros por segundo"), value: 10, min: 1, max: 30 },
+        Field::Int { label: tr("Largura (px)"), value: width.min(640), min: 32, max: width },
+        Field::Combo { label: tr("Cores"), items: vec![tr("256 cores"), tr("16 cores (arquivo menor)")], value: 0 },
+        Field::Check { label: tr("Pontilhado (dithering)"), value: true },
+        Field::Check { label: tr("Quadros delta (só o que mudou)"), value: true },
+    ];
+    if !form::run(o, &tr("Criar GIF animado"), &mut f) {
+        return None;
+    }
+    Some((f[1].int(), f[2].int(), if f[3].int() == 1 { 4 } else { 8 }, f[4].on(), f[5].on()))
+}
+
+/// Writes the GIF of [a, b] of `src` to `out`, with a progress window; says what went wrong.
+fn write_gif(o: isize, src: &str, out: &str, a: i64, b: i64, (fps, width, bpp, dither, delta): GifOptions) -> bool {
+    let progress = native::Progress::open(o, &tr("Criando GIF…"));
+    let r = snapcore::video::create_gif_from_video(src, out, a, b, fps, width, bpp, dither, delta, &mut |pct| {
+        progress.as_ref().is_none_or(|p| {
+            p.set("", pct.clamp(0, 100) as usize, 100);
+            !p.canceled()
+        })
+    });
+    drop(progress);
+    if let Err(e) = &r {
+        native::message(o, &(tr("Não foi possível criar o GIF.\n") + e), "AnyCapture", MB_ICONWARNING);
+    }
+    r.is_ok()
+}
+
+/// Writes `src` without `cuts` to `out` as MP4 (a plain copy when nothing was cut), with a progress window.
+fn write_mp4(o: isize, src: &str, out: &str, cuts: &[Interval]) -> bool {
+    if out.eq_ignore_ascii_case(src) {
+        native::message(o, &tr("Escolha um arquivo diferente do original."), "AnyCapture", MB_ICONWARNING);
+        return false;
+    }
+    if cuts.is_empty() {
+        if let Err(e) = std::fs::copy(src, out) {
+            native::message(o, &(tr("Não foi possível salvar o vídeo.\n") + &e.to_string()), "AnyCapture", MB_ICONWARNING);
+            return false;
+        }
+        return true;
+    }
+    let progress = native::Progress::open(o, &tr("Salvando vídeo…"));
+    let r = snapcore::video::transcode_with_cuts(src, out, cuts, &mut |pct| {
+        progress.as_ref().is_none_or(|p| {
+            p.set("", pct.clamp(0, 100) as usize, 100);
+            !p.canceled()
+        })
+    });
+    drop(progress);
+    if let Err(e) = &r {
+        native::message(o, &(tr("Não foi possível salvar o vídeo.\n") + e), "AnyCapture", MB_ICONWARNING);
+    }
+    r.is_ok()
 }

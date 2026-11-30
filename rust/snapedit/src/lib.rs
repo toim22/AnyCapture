@@ -9,6 +9,7 @@ pub mod clipfmt;
 pub mod doc;
 pub mod edtools;
 pub mod effects;
+pub mod export;
 pub mod files;
 pub mod ids;
 pub mod menu;

@@ -115,18 +115,18 @@ impl Feedback {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.add_space(8.0);
                     if self.result.is_some() {
-                        close |= primary(ui, &tr("Fechar"), true).clicked();
-                        if matches!(self.result, Some(Sent::Later | Sent::Failed(_))) && secondary(ui, &tr("Voltar"), true).clicked() {
+                        close |= widgets::primary_button(ui, &tr("Fechar"), true).clicked();
+                        if matches!(self.result, Some(Sent::Later | Sent::Failed(_))) && widgets::secondary_button(ui, &tr("Voltar"), true).clicked() {
                             self.result = None;
                         }
                         return;
                     }
                     let sending = self.sending.is_some();
                     let label = if sending { tr("Enviando…") } else { tr("Enviar") };
-                    if primary(ui, &label, !sending).clicked() {
+                    if widgets::primary_button(ui, &label, !sending).clicked() {
                         self.send();
                     }
-                    if secondary(ui, &tr("Cancelar"), !sending).clicked() {
+                    if widgets::secondary_button(ui, &tr("Cancelar"), !sending).clicked() {
                         close = true;
                     }
                     if sending {
@@ -232,15 +232,4 @@ impl Feedback {
 
 fn warning() -> Color32 {
     if theme::tokens().dark { Color32::from_rgb(0xFF, 0x99, 0xA4) } else { Color32::from_rgb(0xC4, 0x2B, 0x1C) }
-}
-
-/// The accent button (Send, Close).
-fn primary(ui: &mut egui::Ui, text: &str, enabled: bool) -> egui::Response {
-    let t = theme::tokens();
-    ui.add_enabled(enabled, egui::Button::new(RichText::new(text).color(t.on_accent)).fill(t.accent).min_size(vec2(96.0, 32.0)))
-}
-
-/// A plain button (Cancel, Back).
-fn secondary(ui: &mut egui::Ui, text: &str, enabled: bool) -> egui::Response {
-    ui.add_enabled(enabled, egui::Button::new(text).min_size(vec2(96.0, 32.0)))
 }

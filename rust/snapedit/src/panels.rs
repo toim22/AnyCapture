@@ -15,6 +15,16 @@ pub fn tag(ui: &egui::Ui, r: &egui::Response, name: &str) {
     ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(name.to_owned()));
 }
 
+/// The right panel's width (Properties, Effects, Layers).
+pub const RIGHT_PANEL_W: f32 = 304.0;
+
+/// The right panel, with more room at its left than egui's 8 px between the line that parts it from the picture and
+/// its content (the content keeps its 280 px).
+pub fn right_panel(ctx: &egui::Context) -> egui::Panel {
+    let frame = egui::Frame::side_top_panel(&ctx.global_style()).inner_margin(egui::Margin { left: 16, right: 8, top: 2, bottom: 2 });
+    egui::Panel::right("AnyCaptureRight").exact_size(RIGHT_PANEL_W).resizable(false).frame(frame)
+}
+
 // ---------------------------------------------------------------- toolbar
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum EntryKind {

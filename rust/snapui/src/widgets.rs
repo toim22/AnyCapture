@@ -241,3 +241,14 @@ pub fn set_aid(ui: &Ui, r: &Response, aid: &str) {
     let aid = aid.to_owned();
     ui.ctx().accesskit_node_builder(r.id, |nb| nb.set_author_id(aid));
 }
+
+/// The accent button of a dialog (Send, Export, Close).
+pub fn primary_button(ui: &mut Ui, text: &str, enabled: bool) -> Response {
+    let t = tokens();
+    ui.add_enabled(enabled, egui::Button::new(egui::RichText::new(text).color(t.on_accent)).fill(t.accent).min_size(vec2(96.0, 32.0)))
+}
+
+/// A plain button of a dialog (Cancel, Back).
+pub fn secondary_button(ui: &mut Ui, text: &str, enabled: bool) -> Response {
+    ui.add_enabled(enabled, egui::Button::new(text).min_size(vec2(96.0, 32.0)))
+}

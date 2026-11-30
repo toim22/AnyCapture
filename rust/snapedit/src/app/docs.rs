@@ -240,8 +240,12 @@ impl Editor {
         }
     }
 
-    /// Save as: the file dialog, then the format's own options (JPEG quality, WebP, AVIF).
+    /// Save as: the file dialog, then the format's own options (JPEG quality, WebP, AVIF); a video saves as MP4 or GIF.
     pub fn save_as(&mut self, _ctl: &mut Ctl) {
+        if self.cv.doc().is_some_and(|d| d.is_video) {
+            self.video_save_as();
+            return;
+        }
         if !self.require_image() {
             return;
         }
@@ -459,31 +463,26 @@ impl Editor {
         Some((img, name)).filter(|(im, _)| !im.is_empty())
     }
 
-    /// Exports library items to a folder: images in the chosen format (objects applied), videos as MP4; with Export as
-    /// ZIP, the same files go into one .zip in that folder instead.
-    pub fn export_items(&mut self, paths: Vec<String>) {
+    /// Export…: the window with the options (images and videos each have their own card); the export runs when it
+    /// says so (`run_export`).
+    pub fn export_items(&mut self, ctl: &mut Ctl, paths: Vec<String>) {
         if paths.is_empty() {
             return;
         }
         // the images are rendered now (the open documents may have unsaved changes)
         let items: Vec<(String, Option<Arc<Image>>)> =
             paths.iter().map(|p| (p.clone(), self.load_item_image(p).map(|(i, _)| Arc::new(i)))).collect();
-        let fmt0 = reg_dw("ExportFormat", 0) as i32;
-        let zip0 = reg_dw("ExportZip", 0) != 0;
+        self.open_export(ctl, items);
+    }
+
+    /// Exports library items to a folder: the images in the chosen format (objects applied), the videos as their MP4
+    /// files or as animated GIFs; with Export as ZIP, the same files go into one .zip in that folder instead.
+    pub fn run_export(&mut self, items: Vec<(String, Option<Arc<Image>>)>, opt: snapedit_app::export::ExportOptions) {
         self.modal(
             move |owner| {
-                let mut f = vec![
-                    Field::Combo { label: tr("Formato das imagens"), items: ["PNG", "JPEG", "BMP", "GIF", "TIFF"].map(String::from).to_vec(), value: fmt0 },
-                    Field::Check { label: tr("Exportar como ZIP (todos juntos em um arquivo)"), value: zip0 },
-                    Field::Label(tr("Vídeos são copiados em MP4.")),
-                ];
-                if !form::run(owner, &fmt(&tr("Exportar %zu item(ns)"), &[&items.len()]), &mut f) {
-                    return None;
-                }
                 let dir = native::pick_folder(owner, &tr("Exportar para a pasta"))?;
-                let fi = f[0].int().clamp(0, 4) as usize;
-                let zip = f[1].on();
-                let ext = [".png", ".jpg", ".bmp", ".gif", ".tif"][fi];
+                let zip = opt.zip;
+                let ext = opt.image_ext();
                 // with ZIP the files are written to a folder of their own in %TEMP% first, then packed
                 let out_dir = if zip {
                     let t = std::env::temp_dir().join(format!("AnyCapture\\export-{}", std::process::id()));
@@ -499,18 +498,33 @@ impl Editor {
                     let t = std::fs::metadata(p).and_then(|m| m.modified()).ok();
                     let stamp = t.map(local_stamp).unwrap_or_default();
                     let base = format!("{}_{}", tr("Captura"), stamp);
-                    let video = ext_of(p) == ".mp4";
-                    let e = if video { ".mp4" } else { ext };
+                    let video = is_video_path(p);
+                    let e = if !video { ext } else if opt.video_gif { ".gif" } else { ".mp4" };
                     let mut dst = format!("{out_dir}\\{base}{e}");
                     let mut n = 2;
                     while std::path::Path::new(&dst).exists() {
                         dst = format!("{out_dir}\\{base}_{n}{e}");
                         n += 1;
                     }
-                    let done = if video {
+                    let done = if video && opt.video_gif {
+                        let progress = native::Progress::open(owner, &tr("Criando GIF…"));
+                        let bpp = if opt.gif_16_colors { 4 } else { 8 };
+                        let r = snapcore::video::create_gif_from_video(p, &dst, 0, 0, opt.gif_fps, opt.gif_width, bpp, opt.gif_dither,
+                                                                       opt.gif_delta, &mut |pct| {
+                            progress.as_ref().is_none_or(|g| {
+                                g.set("", pct.clamp(0, 100) as usize, 100);
+                                !g.canceled()
+                            })
+                        });
+                        if let Err(e) = &r {
+                            snapcore::log::write(&format!("Export: the GIF of {p} failed: {e}"));
+                            let _ = std::fs::remove_file(&dst);
+                        }
+                        r.is_ok()
+                    } else if video {
                         std::fs::copy(p, &dst).is_ok()
                     } else {
-                        img.as_ref().is_some_and(|i| files::save_image(&dst, i, 90).is_ok())
+                        img.as_ref().is_some_and(|i| files::save_image(&dst, i, opt.jpeg_quality).is_ok())
                     };
                     if done {
                         ok += 1;
@@ -521,7 +535,7 @@ impl Editor {
                 }
                 if !zip {
                     snapedit_app::shell_open(&dir);
-                    return Some((fi, zip, dir, ok, fail));
+                    return Some((dir, ok, fail));
                 }
                 let base = format!("{dir}\\{}_{}", tr("Capturas"), local_stamp(std::time::SystemTime::now()));
                 let mut target = format!("{base}.zip");
@@ -541,15 +555,13 @@ impl Editor {
                 if let Err(e) = packed {
                     snapcore::log::write(&format!("Export: the ZIP {target} failed: {e}"));
                     let _ = std::fs::remove_file(&target);
-                    return Some((fi, zip, dir, 0, ok + fail));
+                    return Some((dir, 0, ok + fail));
                 }
                 let _ = std::process::Command::new("explorer.exe").arg(format!("/select,{target}")).spawn();
-                Some((fi, zip, target, ok, fail))
+                Some((target, ok, fail))
             },
             |e, _, r| {
-                let Some((fi, zip, dir, ok, fail)) = r else { return };
-                set_reg_dw("ExportFormat", fi as u32);
-                set_reg_dw("ExportZip", zip as u32);
+                let Some((dir, ok, fail)) = r else { return };
                 e.status = fmt(&tr("%d item(ns) exportado(s) para %s"), &[&ok, &dir])
                     + &if fail > 0 { fmt(&tr(" — %d falha(s)"), &[&fail]) } else { String::new() };
             },
@@ -625,6 +637,11 @@ impl Editor {
             self.cv.doc().map(|d| d.render(None)).unwrap_or_default()
         }
     }
+}
+
+/// A library video (the recordings are MP4).
+pub fn is_video_path(p: &str) -> bool {
+    ext_of(p) == ".mp4"
 }
 
 fn reg_root(name: &str, def: u32) -> u32 {

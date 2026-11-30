@@ -953,7 +953,7 @@ impl Editor {
             }
             T::Delete(v) => self.delete_docs(v),
             T::Copy(v) => self.copy_items(v),
-            T::Export(v) => self.export_items(v),
+            T::Export(v) => self.export_items(ctl, v),
             T::Rename(p) => {
                 // the name shown in the tray and the library, and the document's title
                 let name = snapedit_app::files::capture_name(&p);

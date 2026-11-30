@@ -148,10 +148,11 @@ def test_export_as_zip_puts_the_selected_captures_in_one_archive(editor, tmp_pat
     win.click(*center(rect(hwnd, f"{TRAY}.1")), button="right")
     win.wait_until(lambda: win.top_windows(MENU, visible_only=True), what="the context menu")
     win.keys("{DOWN}{DOWN}{ENTER}")                   # Copy, Export 2 items…
-    form = win.wait_form(editor.pid)
-    box = win.child_by_id(form, 1001)                  # Export as ZIP
-    win.send(box, win32con.BM_SETCHECK, 1)
-    win.form_ok(form)
+    export = win.wait_window("AnyCaptureExport", pid=editor.pid)   # the Export window (egui)
+    if not uia.toggled(export, "AnyCaptureExport.Zip"):
+        uia.click(export, "AnyCaptureExport.Zip")
+        win.wait_until(lambda: uia.toggled(export, "AnyCaptureExport.Zip"), what="Export as ZIP on")
+    uia.click(export, "AnyCaptureExport.Ok")
     pick_folder(editor.pid, out)
     archive = win.wait_until(lambda: next(out.glob("*.zip"), None), 30, what="the ZIP in the folder")
     win.wait_until(lambda: not list(out.glob("*.png")), what="only the ZIP in the folder")

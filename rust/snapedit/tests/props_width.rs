@@ -13,7 +13,7 @@ use snapedit_app::styles::QuickStyleStore;
 
 /// The window's size and the right panel's width, as in the app (`app/mod.rs`).
 const WIN: egui::Vec2 = egui::vec2(1000.0, 1400.0);
-const PANEL_W: f32 = 296.0;
+const PANEL_W: f32 = snapedit_app::panels::RIGHT_PANEL_W;
 
 struct State {
     cv: Canvas,
@@ -51,7 +51,7 @@ fn overflow(tool: Tool, draw: bool) -> Vec<String> {
         |ui, s: &mut State| {
             snapui::install_fonts(ui.ctx());
             snapui::theme::apply(ui.ctx());
-            egui::Panel::right("AnyCaptureRight").exact_size(PANEL_W).resizable(false).show(ui, |ui| {
+            snapedit_app::panels::right_panel(ui.ctx()).show(ui, |ui| {
                 s.panel = ui.max_rect();
                 egui::ScrollArea::vertical().show(ui, |ui| s.props.ui(ui, &mut s.cv, &mut s.qs));
             });

@@ -1,6 +1,7 @@
 //! The Editor's other windows, each an egui window of its own with the C++ window class: the text windows (Grab Text,
 //! shortcuts — AnyCaptureTextWnd), Customize the toolbar (AnyCaptureTbCustomize), the Magnify intro (AnyCaptureToolIntro),
-//! Compare images (AnyCaptureCompare), the contrast checker (AnyCaptureContrast) and the AI assistant (AnyCaptureAssistant).
+//! Compare images (AnyCaptureCompare), the contrast checker (AnyCaptureContrast), the AI assistant (AnyCaptureAssistant)
+//! and Export (AnyCaptureExport).
 //! They do not disable the Editor while open (the C++ ones were modal loops).
 
 use std::path::Path;
@@ -52,6 +53,14 @@ pub struct Contrast {
     bg: u32,
 }
 
+/// Export… (Recent captures, Library): its window, and the items it exports (the images already rendered).
+pub struct ExportWin {
+    key: WinKey,
+    form: snapedit_app::export::ExportForm,
+    items: Vec<(String, Option<std::sync::Arc<Image>>)>,
+    height: f32,
+}
+
 pub struct Assistant {
     key: WinKey,
     img: Image,
@@ -74,6 +83,7 @@ pub struct Aux {
     assistant: Option<Assistant>,
     /// Help › Report a problem / Send a suggestion or feedback
     feedback: Option<snapui::feedback::Feedback>,
+    export: Option<ExportWin>,
 }
 
 /// The icon of a toolbar entry (a spacer has the plain rectangle, as in the C++ catalog).
@@ -110,6 +120,17 @@ fn small_icon(ui: &mut egui::Ui, icon: snapcore::icons::Icon, enabled: bool) -> 
 /// A small flat text button (move up or down).
 fn small_text(ui: &mut egui::Ui, text: &str, enabled: bool) -> egui::Response {
     ui.add_enabled(enabled, egui::Button::new(RichText::new(text).size(14.0)).frame(false))
+}
+
+/// The outer top-left corner (physical pixels) that centers a `w` × `h` point window on `owner`.
+fn centered_on(owner: isize, w: f32, h: f32) -> Option<(i32, i32)> {
+    use windows::Win32::Foundation::{HWND, RECT};
+    let mut r = RECT::default();
+    unsafe { windows::Win32::UI::WindowsAndMessaging::GetWindowRect(HWND(owner as _), &mut r) }.ok()?;
+    let scale = unsafe { windows::Win32::UI::HiDpi::GetDpiForWindow(HWND(owner as _)) }.max(96) as f32 / 96.0;
+    // the caption and the borders around the inner size, roughly
+    let (ow, oh) = ((w + 16.0) * scale, (h + 40.0) * scale);
+    Some((((r.left + r.right) as f32 / 2.0 - ow / 2.0) as i32, ((r.top + r.bottom) as f32 / 2.0 - oh / 2.0) as i32))
 }
 
 fn spec(class: &'static str, title: String, size: (f32, f32)) -> WindowSpec {
@@ -459,7 +480,54 @@ impl Editor {
         self.aux.feedback = snapui::feedback::Feedback::open(ctl, kind, "AnyCapture Editor", VERSION);
     }
 
+    /// Export…: the window with the options for the kinds being exported (an export window already open is replaced).
+    pub fn open_export(&mut self, ctl: &mut Ctl, items: Vec<(String, Option<std::sync::Arc<Image>>)>) {
+        use snapedit_app::export::{self, ExportForm, ExportOptions};
+        if let Some(x) = self.aux.export.take() {
+            ctl.close(x.key);
+        }
+        let videos = items.iter().filter(|(p, _)| super::docs::is_video_path(p)).count();
+        let avif = snapcore::codec::can_encode(snapcore::codec::Format::Avif);
+        let form = ExportForm::new(items.len() - videos, videos, ExportOptions::load(), avif);
+        let (w, h) = (export::WIDTH + 40.0, form.height());
+        let spec = WindowSpec {
+            class: "AnyCaptureExport",
+            title: form.title(),
+            size: (w, h),
+            position: centered_on(self.hwnd, w, h),
+            resizable: false,
+            clear_color: export::clear_color(),
+            owner: Some(self.hwnd),
+            ..Default::default()
+        };
+        let Some(key) = ctl.create(&spec) else { return };
+        self.aux.export = Some(ExportWin { key, form, items, height: h });
+    }
+
+    fn export_ui(&mut self, ctl: &mut Ctl, ui: &mut egui::Ui) {
+        let Some(x) = self.aux.export.as_mut() else { return };
+        let answer = x.form.ui(ui);
+        // the window follows its content (the options of a format come and go)
+        let h = x.form.height();
+        if (h - x.height).abs() > 0.5 {
+            x.height = h;
+            if let Some(w) = ctl.window(x.key) {
+                let _ = w.request_inner_size(winit::dpi::LogicalSize::new(snapedit_app::export::WIDTH + 40.0, h));
+            }
+        }
+        let Some(answer) = answer else { return };
+        let Some(x) = self.aux.export.take() else { return };
+        ctl.close(x.key);
+        if answer == snapedit_app::export::ExportAnswer::Export {
+            x.form.opt.save();
+            self.run_export(x.items, x.form.opt);
+        }
+    }
+
     pub fn aux_close(&mut self, ctl: &mut Ctl, k: WinKey) {
+        if self.aux.export.as_ref().is_some_and(|x| x.key == k) {
+            self.aux.export = None;
+        }
         if self.aux.feedback.as_ref().is_some_and(|f| f.key == k) {
             if self.aux.feedback.as_ref().is_some_and(|f| f.busy()) {
                 return; // a report on its way finishes first
@@ -498,6 +566,8 @@ impl Editor {
             self.contrast_ui(ctl, ui);
         } else if self.aux.assistant.as_ref().is_some_and(|c| c.key == k) {
             self.assistant_ui(ctl, ui);
+        } else if self.aux.export.as_ref().is_some_and(|x| x.key == k) {
+            self.export_ui(ctl, ui);
         } else if let Some(f) = self.aux.feedback.as_mut().filter(|f| f.key == k) {
             if f.ui(ui) {
                 self.aux.feedback = None;

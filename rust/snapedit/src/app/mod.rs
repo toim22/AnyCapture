@@ -452,7 +452,7 @@ impl Editor {
         } else if video {
             egui::CentralPanel::default().show(ui, |ui| self.video_ui(ctl, ui));
         } else {
-            egui::Panel::right("AnyCaptureRight").exact_size(296.0).resizable(false).show(ui, |ui| {
+            panels::right_panel(ui.ctx()).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     for (i, name) in ["Propriedades", "Efeitos", "Camadas"].iter().enumerate() {
                         let r = ui.selectable_label(self.right_tab == i, tr(name));
@@ -788,7 +788,9 @@ impl Editor {
         en(M_UNDO, img && doc.is_some_and(|d| d.can_undo()));
         en(M_REDO, img && doc.is_some_and(|d| d.can_redo()));
         en(M_UNDOALL, img && doc.is_some_and(|d| d.can_undo()));
-        for id in [M_SAVE, M_SAVEAS, M_DUPLICATE, M_PRINT, M_EMAIL, M_OPEN_PROGRAM, M_COPYALL, M_SELECTALL, M_OCR, M_COPY, M_APPLY_TEMPLATE,
+        // Save as also takes a video (MP4 or GIF)
+        en(M_SAVEAS, doc.is_some());
+        for id in [M_SAVE, M_DUPLICATE, M_PRINT, M_EMAIL, M_OPEN_PROGRAM, M_COPYALL, M_SELECTALL, M_OCR, M_COPY, M_APPLY_TEMPLATE,
                    M_READ_QR, M_BEAUTIFY, M_REDACT, M_REMOVE_BG, M_SPLIT, M_ADD_CAPTURE, M_DATESTAMP, M_ASSISTANT, M_PIN, M_TRIM, M_RESIZE,
                    M_CANVAS, M_CANVAS_COLOR, M_TAG, M_FLIP_H, M_FLIP_V, M_ROT_CW, M_ROT_CCW, M_ROT_180, M_ROT_FREE, M_CROP_SEL]
         {

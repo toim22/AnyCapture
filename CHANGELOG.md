@@ -3,6 +3,22 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Save as works for videos.** *File › Save as…* (Ctrl+Shift+S) with a video open in the Editor saves it as MP4,
+  without the parts cut in the Editor, or as an animated GIF of the marked part (the whole video when nothing is
+  marked), as photos already could.
+
+### Changed
+- **A new Export window.** *Export…* in Recent captures opens a window in AnyCapture's look instead of a plain Windows
+  form, with a card for the images and one for the videos, each only when the chosen items have that kind. Images go
+  out as PNG, JPEG, BMP, GIF, TIFF, WebP or AVIF, with the format's quality; videos as their MP4 files or as animated
+  GIFs, with frames per second, maximum width, colors, dithering and delta frames. *Export as ZIP* stays below them,
+  and the choices are kept for the next export.
+- **More room beside the Editor's right panel.** Its content starts further from the line that parts it from the
+  picture.
+
 ## [0.5.3] — 2026-11-29
 
 ### Fixed

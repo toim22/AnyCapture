@@ -39,7 +39,7 @@ fn layers_stay_under_the_tabs() {
             snapui::install_fonts(ui.ctx());
             snapui::theme::apply(ui.ctx());
             // the right panel as in the app (app/mod.rs): the tabs, a separator, then the Layers tab
-            egui::Panel::right("AnyCaptureRight").exact_size(296.0).resizable(false).show(ui, |ui| {
+            snapedit_app::panels::right_panel(ui.ctx()).show(ui, |ui| {
                 s.tabs = ui.horizontal(|ui| {
                     ["Propriedades", "Efeitos", "Camadas"].iter().enumerate()
                         .map(|(i, name)| ui.selectable_label(i == 2, snapcore::i18n::tr_str(name)).rect).collect()
@@ -61,7 +61,7 @@ fn layers_stay_under_the_tabs() {
         let name = n.accesskit_node().label().unwrap_or_default();
         // left of the panel, the tabs themselves, and the panel and window around everything
         let is_tab = tabs.iter().any(|t| (t.min - r.min).length() < 0.5 && (t.max - r.max).length() < 0.5);
-        if r.min.x < 1000.0 - 296.0 - 0.5 || is_tab || r.top() < tabs_top - 0.5 {
+        if r.min.x < 1000.0 - snapedit_app::panels::RIGHT_PANEL_W - 0.5 || is_tab || r.top() < tabs_top - 0.5 {
             continue;
         }
         labels += 1;
