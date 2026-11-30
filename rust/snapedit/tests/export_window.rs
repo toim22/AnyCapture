@@ -26,6 +26,15 @@ fn harness(images: usize, videos: usize, opt: ExportOptions) -> Harness<'static,
     h
 }
 
+/// One GPU at a time: kittest makes its wgpu device on the first snapshot, and two tests doing that at once on the
+/// CI's software adapter (WARP on Windows Server) sometimes crash the test process (access violation). Taken first in
+/// each snapshot test, so it is released after the harness and its device are dropped, and by the test that switches
+/// languages.
+fn one_gpu_at_a_time() -> std::sync::MutexGuard<'static, ()> {
+    static GPU: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    GPU.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 /// The runner's software GPU draws a few antialiased pixels of the card icons differently from a graphics card
 /// (2 to 4 in CI); a layout change moves far more pixels than this.
 fn loose() -> egui_kittest::SnapshotOptions {
@@ -56,6 +65,7 @@ fn assert_fits(h: &Harness<'_, ExportForm>) {
 
 #[test]
 fn images_only_show_the_image_options() {
+    let _gpu = one_gpu_at_a_time();
     let opt = ExportOptions { image_format: 1, ..Default::default() };
     let mut h = harness(3, 0, opt);
     let a = aids(&h);
@@ -67,6 +77,7 @@ fn images_only_show_the_image_options() {
 
 #[test]
 fn videos_only_show_the_video_options() {
+    let _gpu = one_gpu_at_a_time();
     let opt = ExportOptions { video_gif: true, ..Default::default() };
     let mut h = harness(0, 2, opt);
     let a = aids(&h);
@@ -78,6 +89,7 @@ fn videos_only_show_the_video_options() {
 
 #[test]
 fn a_mix_shows_both_cards() {
+    let _gpu = one_gpu_at_a_time();
     let opt = ExportOptions { image_format: 5, webp_lossless: false, ..Default::default() };
     let mut h = harness(2, 1, opt);
     let a = aids(&h);
@@ -91,6 +103,8 @@ fn a_mix_shows_both_cards() {
 
 #[test]
 fn every_language_fits() {
+    // it switches the process's language, which the snapshot tests must not see half way
+    let _gpu = one_gpu_at_a_time();
     let lang = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lang");
     let fonts = std::path::Path::new(&std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into())).join("Fonts");
     for (code, _) in snapcore::i18n::LANGUAGES {
